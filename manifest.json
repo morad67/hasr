@@ -1,0 +1,21 @@
+{
+  "name": "حصر كميات — مهندس محمود مراد",
+  "short_name": "حصر كميات",
+  "description": "تطبيق حصر كميات الرمل والسن والأسفلت بالمكعب والمسطح مع حساب الطن والتسعير وتصدير Excel وPDF",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
