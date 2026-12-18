@@ -1,0 +1,2660 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>حصر كميات — مهندس محمود مراد</title>
+
+  <!-- iPhone (iOS Safari) & Android (Chrome) Mobile Web App Support -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="حصر كميات" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230f172a'/%3E%3Crect x='14' y='14' width='152' height='152' rx='28' fill='%231e3a8a'/%3E%3Ctext x='90' y='108' font-family='Arial' font-size='64' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3Em%C2%B3%3C/text%3E%3C/svg%3E" />
+
+  <!-- Excel (.xlsx) & PDF (html2canvas + jsPDF) Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --excel: #15803d;
+      --excel-hover: #166534;
+      --excel-soft: #f0fdf4;
+      --pdf: #b91c1c;
+      --pdf-hover: #991b1b;
+      --pdf-soft: #fef2f2;
+      --amber: #b45309;
+      --amber-soft: #fefce8;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --radius: 14px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(26px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    }
+
+    .app {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: linear-gradient(135deg, var(--navy) 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+      font-size: 0.85rem;
+      opacity: 0.92;
+    }
+
+    .eng-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 1px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.1s;
+      white-space: nowrap;
+      min-height: 40px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-excel {
+      background: var(--excel);
+      color: #ffffff;
+    }
+    .btn-excel:hover {
+      background: var(--excel-hover);
+    }
+
+    .btn-pdf {
+      background: var(--pdf);
+      color: #ffffff;
+    }
+    .btn-pdf:hover {
+      background: var(--pdf-hover);
+    }
+
+    .btn-ghost {
+      background: var(--surface-alt);
+      color: var(--navy-2);
+      border-color: var(--border-light);
+    }
+    .btn-ghost:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-soft-primary {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+    .btn-soft-primary:hover {
+      background: #dbeafe;
+    }
+
+    .btn-danger-soft {
+      background: var(--pdf-soft);
+      color: var(--pdf);
+      border-color: #fecaca;
+    }
+    .btn-danger-soft:hover {
+      background: #fee2e2;
+    }
+
+    .btn-topbar {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+      font-size: 0.84rem;
+      padding: 8px 12px;
+      min-height: 36px;
+    }
+    .btn-topbar:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Projects Bar */
+    .project-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .project-active-label {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .project-active-label strong {
+      color: var(--navy);
+    }
+
+    .projects-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .proj-card {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border-light);
+      border-radius: 11px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s;
+    }
+
+    .proj-card.active-proj {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .proj-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .proj-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .proj-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .proj-actions .btn {
+      flex: 1;
+      min-height: 34px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+
+    /* Mode Switch */
+    .mode-switch {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border-light);
+      gap: 4px;
+      width: 100%;
+      max-width: 420px;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      padding: 10px 14px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+
+    /* Form Grid — 16px inputs prevent iPhone Safari auto-zoom */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .meta-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1.5px solid var(--border-light);
+      border-radius: 9px;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 8px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .unit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .unit-pill select {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 14px;
+    }
+
+    .hint {
+      font-size: 0.81rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      padding: 8px 12px;
+      border-radius: 9px;
+    }
+
+    /* Excel Grid */
+    .excel-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .excel-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+
+    .excel-table th,
+    .excel-table td {
+      border: 1px solid var(--border-light);
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    .excel-table th {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+      padding: 10px 8px;
+      font-size: 0.84rem;
+    }
+
+    .excel-table .idx-col {
+      background: #f8fafc;
+      color: #64748b;
+      font-weight: 700;
+      width: 48px;
+      padding: 8px 4px;
+    }
+
+    .cell-input {
+      width: 100%;
+      border: none;
+      border-radius: 0;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 16px;
+      background: transparent;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cell-input:focus {
+      outline: none;
+      background: var(--primary-soft);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+
+    .calc-cell {
+      padding: 8px 8px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-avg {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .calc-qty {
+      background: var(--excel-soft);
+      color: var(--excel);
+    }
+
+    .excel-table tfoot td {
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-weight: 800;
+      padding: 10px 8px;
+      border-top: 2px solid #eab308;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .excel-table tfoot td.total-final {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.98rem;
+    }
+
+    .btn-row-del {
+      background: transparent;
+      border: none;
+      color: var(--pdf);
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+      padding: 8px 6px;
+    }
+
+    .btn-row-del:hover {
+      background: var(--pdf-soft);
+    }
+
+    /* Asphalt Tonnage & Optional Pricing Panels */
+    .extra-panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .extra-panels {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mini-panel {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border-light);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+
+    .mini-panel.asphalt-panel {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+
+    .mini-panel.pricing-panel {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    .mini-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .mini-panel-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .mini-panel-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      color: var(--navy-2);
+    }
+
+    .mini-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .mini-result {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(15, 23, 42, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .mini-result strong {
+      font-size: 1.08rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Live Summary */
+    .summary-strip {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #eff6ff, #f8fafc);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .summary-label {
+      font-size: 0.84rem;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+
+    .summary-formula {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .summary-val {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .action-bar .btn-primary {
+      flex: 1 1 240px;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 11px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .kpi-card .k-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi-card .k-num {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-card.primary .k-num {
+      color: var(--primary);
+    }
+
+    /* BOQ Table */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.boq-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .boq-table th,
+    .boq-table td {
+      padding: 10px 8px;
+      text-align: right;
+      border-bottom: 1px solid var(--border-light);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .boq-table th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .boq-table tfoot td {
+      background: var(--primary-soft);
+      color: #1e3a8a;
+      font-weight: 800;
+      border-top: 2px solid #93c5fd;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .badge-m3 {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-m2 {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .btn-del {
+      background: transparent;
+      border: none;
+      color: var(--pdf);
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .btn-del:hover {
+      background: var(--pdf-soft);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 22px 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 0 12px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 120;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+    }
+
+    .modal.modal-sm {
+      max-width: 480px;
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      background: var(--bg);
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #ffffff;
+    }
+
+    /* A4 Report Paper (rendered both in modal & by html2canvas -> jsPDF) */
+    .report-paper {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 26px 28px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      direction: rtl;
+      text-align: right;
+      width: 100%;
+    }
+
+    .report-head {
+      border-bottom: 2.5px solid #0f172a;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .report-head h2 {
+      font-size: 1.5rem;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .report-head .eng-line {
+      font-size: 0.92rem;
+      color: #1e3a8a;
+      font-weight: 800;
+    }
+
+    .report-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+    }
+
+    .report-sec-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin: 14px 0 8px;
+      color: #0f172a;
+    }
+
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+    }
+
+    .report-table th,
+    .report-table td {
+      border: 1px solid #94a3b8;
+      padding: 7px 8px;
+      text-align: center;
+    }
+
+    .report-table th {
+      background: #e2e8f0;
+      font-weight: 800;
+    }
+
+    .report-table tfoot td {
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 800;
+    }
+
+    .report-sigs {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .sig-box {
+      margin-top: 30px;
+      border-top: 1px dashed #64748b;
+      padding-top: 6px;
+      color: #334155;
+      font-weight: 700;
+    }
+
+    /* Install guide steps */
+    .install-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .install-box h4 {
+      font-size: 0.95rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 200;
+      box-shadow: var(--shadow-md);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media print {
+      body > *:not(#pdfModal) {
+        display: none !important;
+      }
+      #pdfModal {
+        position: static !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      #pdfModal .modal {
+        box-shadow: none !important;
+        max-width: 100% !important;
+        max-height: none !important;
+      }
+      #pdfModal .modal-header,
+      #pdfModal .modal-footer {
+        display: none !important;
+      }
+      #pdfModal .modal-body {
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      .report-paper {
+        border: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">م³</div>
+        <div>
+          <h1>حصر كميات</h1>
+          <div class="brand-sub">
+            <span class="eng-pill">مهندس محمود مراد</span>
+            <span>حساب الرمل والسن والأسفلت بالمكعب والمسطح</span>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="openInstallBtn" class="btn btn-topbar">تثبيت على الموبايل</button>
+        <button type="button" id="topPdfBtn" class="btn btn-topbar">تقرير PDF</button>
+        <button type="button" id="topExcelBtn" class="btn btn-topbar">Excel</button>
+      </div>
+    </header>
+
+    <!-- Projects Manager Card -->
+    <section class="card">
+      <div class="project-status-bar">
+        <div>
+          <div class="card-title">المشاريع المحفوظة</div>
+          <div class="project-active-label">
+            المشروع الحالي: <strong id="activeProjectLabel">مشروع غير محفوظ</strong>
+          </div>
+        </div>
+        <div class="toolbar-group">
+          <button type="button" id="newProjectBtn" class="btn btn-ghost">مشروع جديد</button>
+          <button type="button" id="saveProjectBtn" class="btn btn-primary">حفظ المشروع</button>
+        </div>
+      </div>
+      <div id="projectsList" class="projects-list"></div>
+    </section>
+
+    <!-- Main Calculator Sheet Card -->
+    <section class="card">
+      <div class="mode-switch">
+        <button type="button" id="modeVolume" class="mode-btn active">حصر بالمكعب (م³)</button>
+        <button type="button" id="modeArea" class="mode-btn">حصر بالمسطح (م²)</button>
+      </div>
+
+      <div class="meta-grid">
+        <div class="field">
+          <label for="projectName">اسم المشروع / الموقع</label>
+          <input type="text" id="projectName" placeholder="مثال: طريق مدخل المدينة" />
+        </div>
+        <div class="field">
+          <label for="reportDate">التاريخ</label>
+          <input type="date" id="reportDate" />
+        </div>
+        <div class="field">
+          <label for="material">البند / الخامة</label>
+          <select id="material">
+            <option value="رمل">رمل</option>
+            <option value="سن">سن (زلط)</option>
+            <option value="أسفلت">أسفلت</option>
+            <option value="خرسانة عادية">خرسانة عادية</option>
+            <option value="خرسانة مسلحة">خرسانة مسلحة</option>
+            <option value="تربة إحلال">تربة إحلال</option>
+            <option value="بلاط / إنترلوك">بلاط / إنترلوك</option>
+            <option value="مخصص">بند مخصص...</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="note">وصف القطاع / ملاحظة</label>
+          <input type="text" id="note" placeholder="مثال: قطاع 1 — محطة 0 إلى 100" />
+        </div>
+      </div>
+
+      <div class="field hidden" id="customMatInputWrap" style="margin-bottom: 12px;">
+        <label for="customMaterial">اكتب اسم البند المخصص</label>
+        <input type="text" id="customMaterial" placeholder="مثال: مباني طوب أو لياسة" />
+      </div>
+
+      <div class="toolbar">
+        <div class="card-title" style="font-size: 0.96rem;">شيت القراءات (الطول — العرض — متوسط العرض — السُمك)</div>
+        <div class="toolbar-group">
+          <div class="unit-pill" id="thicknessUnitWrap">
+            <span>وحدة السُمك:</span>
+            <select id="thicknessUnit" aria-label="وحدة السُمك">
+              <option value="cm">سم</option>
+              <option value="m">متر</option>
+            </select>
+          </div>
+          <button type="button" id="copyTsvBtn" class="btn btn-ghost">نسخ للإكسيل</button>
+          <button type="button" id="clearSheetBtn" class="btn btn-danger-soft">تفريغ</button>
+          <button type="button" id="addRowBtn" class="btn btn-soft-primary">+ إضافة صف</button>
+        </div>
+      </div>
+
+      <div class="hint">
+        اكتب الطول (م) والسُمك في أول صف، ولو ثابتين سيب باقي الصفوف فاضية وهيتحسبوا تلقائيًا. يدعم <strong>اللصق (Paste)</strong> من Excel وزر <strong>Enter</strong> للتنقل بين الصفوف.
+      </div>
+
+      <div class="excel-wrap">
+        <table class="excel-table">
+          <thead>
+            <tr>
+              <th>م</th>
+              <th>الطول (م)</th>
+              <th>العرض (م)</th>
+              <th>متوسط العرض (م)</th>
+              <th id="thThickness">السُمك (<span id="thUnitLabel">سم</span>)</th>
+              <th id="thQty">المكعب (م³)</th>
+              <th style="width: 48px;">حذف</th>
+            </tr>
+          </thead>
+          <tbody id="sheetBody"></tbody>
+          <tfoot>
+            <tr>
+              <td>الإجمالي</td>
+              <td id="sumLengthCell">0.00 م</td>
+              <td id="countWidthCell">0 قراءات</td>
+              <td id="avgWidthFooterCell">0.00 م</td>
+              <td id="avgThickFooterCell">—</td>
+              <td id="sheetTotalCell" class="total-final">0.00 م³</td>
+              <td>—</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="summary-strip">
+        <div>
+          <div class="summary-label">إجمالي الشيت الحالي (أوتوماتيك)</div>
+          <div class="summary-formula" id="formulaText">أدخل القراءات داخل الشيت لبدء الحساب</div>
+        </div>
+        <div class="summary-val" id="liveResult">0.00 م³</div>
+      </div>
+
+      <div class="extra-panels">
+        <!-- Asphalt / Material Tonnage Box -->
+        <div class="mini-panel asphalt-panel" id="tonnagePanel">
+          <div class="mini-panel-head">
+            <span class="mini-panel-title" id="tonnagePanelTitle">حساب الوزن بالطن (أسفلت / خامات)</span>
+            <span class="mini-panel-badge">طن/م³</span>
+          </div>
+          <div class="mini-row">
+            <div class="field">
+              <label for="densityInput">الكثافة (طن/م³)</label>
+              <input type="number" inputmode="decimal" id="densityInput" min="0" step="0.01" value="2.35" />
+            </div>
+            <div class="field">
+              <label>الوزن الناتج</label>
+              <input type="text" id="tonsReadout" readonly value="0.00 طن" style="background:#ffffff;font-weight:800;color:#92400e;text-align:center;" />
+            </div>
+          </div>
+          <div class="mini-result">
+            <span style="color:#78350f;">معادلة الطن</span>
+            <span id="tonFormulaText" style="font-size:0.8rem;color:#78350f;">الحجم (م³) × الكثافة</span>
+          </div>
+        </div>
+
+        <!-- Optional Pricing Box -->
+        <div class="mini-panel pricing-panel">
+          <div class="mini-panel-head">
+            <span class="mini-panel-title">خانة التسعير (اختياري)</span>
+            <span class="mini-panel-badge">ج.م</span>
+          </div>
+          <div class="mini-row">
+            <div class="field">
+              <label for="unitPriceInput">سعر الوحدة (ج.م)</label>
+              <input type="number" inputmode="decimal" id="unitPriceInput" min="0" step="any" placeholder="سيبها فاضية لو بدون سعر" />
+            </div>
+            <div class="field">
+              <label for="priceUnitSelect">التسعير لكل</label>
+              <select id="priceUnitSelect">
+                <option value="ton">طن</option>
+                <option value="m3">م³</option>
+                <option value="m2">م²</option>
+              </select>
+            </div>
+          </div>
+          <div class="mini-result">
+            <span style="color:#166534;">التكلفة الإجمالية للشيت</span>
+            <strong id="liveCostResult" style="color:#15803d;">0.00 ج.م</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" id="addToBoqBtn" class="btn btn-primary">+ إضافة النتيجة إلى جدول الحصر المجمع</button>
+        <button type="button" id="exportSheetExcelBtn" class="btn btn-excel">تصدير Excel (.xlsx)</button>
+        <button type="button" id="exportSheetPdfBtn" class="btn btn-pdf">تقرير PDF</button>
+      </div>
+    </section>
+
+    <!-- Accumulated BOQ Card -->
+    <section class="card">
+      <div class="kpi-grid">
+        <div class="kpi-card primary">
+          <div class="k-label">إجمالي المكعب</div>
+          <div class="k-num" id="totalM3">0.00 م³</div>
+        </div>
+        <div class="kpi-card primary">
+          <div class="k-label">إجمالي المسطح</div>
+          <div class="k-num" id="totalM2">0.00 م²</div>
+        </div>
+        <div class="kpi-card">
+          <div class="k-label">إجمالي الوزن (طن)</div>
+          <div class="k-num" id="totalTons" style="color:#b45309;">0.00 طن</div>
+        </div>
+        <div class="kpi-card">
+          <div class="k-label">إجمالي التكلفة</div>
+          <div class="k-num" id="totalCost" style="color:#15803d;">0.00 ج.م</div>
+        </div>
+      </div>
+
+      <div class="card-title-row">
+        <h2 class="card-title">جدول الحصر المجمع</h2>
+        <div class="toolbar-group">
+          <button type="button" id="exportBoqExcelBtn" class="btn btn-excel hidden">تصدير المجمع Excel</button>
+          <button type="button" id="exportBoqPdfBtn" class="btn btn-pdf hidden">تقرير PDF للمجمع</button>
+          <button type="button" id="clearAllBtn" class="btn btn-danger-soft hidden">مسح الكل</button>
+        </div>
+      </div>
+
+      <div class="table-wrap" id="tableContainer">
+        <div class="empty-state">لا توجد بنود مضافة بعد — احسب في الشيت بالأعلى ثم اضغط "إضافة النتيجة".</div>
+      </div>
+    </section>
+
+    <footer>حصر كميات — إعداد: مهندس محمود مراد</footer>
+  </div>
+
+  <!-- PDF Preview & Direct Download Modal -->
+  <div id="pdfModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>معاينة وتصدير تقرير PDF</h3>
+        <button type="button" id="closePdfModalBtn" class="btn btn-ghost" style="min-height:34px;padding:6px 12px;">إغلاق</button>
+      </div>
+      <div class="modal-body">
+        <div id="reportPaper" class="report-paper"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="modalPrintBtn" class="btn btn-ghost">طباعة</button>
+        <button type="button" id="modalDownloadPdfBtn" class="btn btn-pdf">تحميل ملف PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- iPhone & Android Install Guide Modal -->
+  <div id="installModal" class="modal-backdrop hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>تثبيت التطبيق على الموبايل</h3>
+        <button type="button" id="closeInstallModalBtn" class="btn btn-ghost" style="min-height:34px;padding:6px 12px;">إغلاق</button>
+      </div>
+      <div class="modal-body">
+        <div class="install-box">
+          <h4>على الآيفون (iPhone — Safari)</h4>
+          <p>افتح ملف التطبيق في متصفح <strong>Safari</strong>، ثم اضغط زر المشاركة (<strong>Share</strong>)، واختر <strong>Add to Home Screen</strong> (إضافة إلى الشاشة الرئيسية). هيظهر كأيقونة تطبيق باسم «حصر كميات».</p>
+        </div>
+        <div class="install-box">
+          <h4>على الأندرويد (Android — Chrome)</h4>
+          <p>افتح ملف التطبيق في متصفح <strong>Chrome</strong>، اضغط قائمة النقاط الثلاث (<strong>⋮</strong>)، واختر <strong>Add to Home screen</strong> أو <strong>تثبيت التطبيق</strong>.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="closeInstallModalBtn2" class="btn btn-primary">تمام</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const ENGINEER_NAME = "مهندس محمود مراد";
+    const STORAGE_KEY_PROJECTS = "hasr_kamiyat_projects_v5";
+    const STORAGE_KEY_DRAFT = "hasr_kamiyat_draft_v5";
+    const DEFAULT_DENSITIES = {
+      "أسفلت": 2.35,
+      "رمل": 1.60,
+      "سن": 1.55,
+      "خرسانة عادية": 2.20,
+      "خرسانة مسلحة": 2.50,
+      "تربة إحلال": 1.80,
+      "بلاط / إنترلوك": 2.00,
+      "مخصص": 1.80
+    };
+
+    // Register real Service Worker for offline use & iPhone/Android installability
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    let state = {
+      activeProjectId: null,
+      mode: "m3",
+      projectName: "",
+      reportDate: new Date().toISOString().slice(0, 10),
+      material: "رمل",
+      customMaterial: "",
+      note: "",
+      thicknessUnit: "cm",
+      density: 1.60,
+      unitPrice: "",
+      priceUnit: "m3",
+      rows: createInitialRows(),
+      items: []
+    };
+
+    let projects = loadJson(STORAGE_KEY_PROJECTS, []);
+    loadDraft();
+
+    let awaitingClearConfirm = false;
+    let confirmClearTimer = null;
+    let pendingDeleteProjId = null;
+    let deleteProjTimer = null;
+    let currentPdfScope = "auto";
+
+    // DOM Elements
+    const activeProjectLabel = document.getElementById("activeProjectLabel");
+    const newProjectBtn = document.getElementById("newProjectBtn");
+    const saveProjectBtn = document.getElementById("saveProjectBtn");
+    const projectsListEl = document.getElementById("projectsList");
+
+    const modeVolumeBtn = document.getElementById("modeVolume");
+    const modeAreaBtn = document.getElementById("modeArea");
+    const projectNameEl = document.getElementById("projectName");
+    const reportDateEl = document.getElementById("reportDate");
+    const materialEl = document.getElementById("material");
+    const customMatInputWrap = document.getElementById("customMatInputWrap");
+    const customMaterialEl = document.getElementById("customMaterial");
+    const noteEl = document.getElementById("note");
+    const thicknessUnitWrap = document.getElementById("thicknessUnitWrap");
+    const thicknessUnitEl = document.getElementById("thicknessUnit");
+    const thThickness = document.getElementById("thThickness");
+    const thUnitLabel = document.getElementById("thUnitLabel");
+    const thQty = document.getElementById("thQty");
+
+    const sheetBody = document.getElementById("sheetBody");
+    const addRowBtn = document.getElementById("addRowBtn");
+    const clearSheetBtn = document.getElementById("clearSheetBtn");
+    const copyTsvBtn = document.getElementById("copyTsvBtn");
+
+    const sumLengthCell = document.getElementById("sumLengthCell");
+    const countWidthCell = document.getElementById("countWidthCell");
+    const avgWidthFooterCell = document.getElementById("avgWidthFooterCell");
+    const avgThickFooterCell = document.getElementById("avgThickFooterCell");
+    const sheetTotalCell = document.getElementById("sheetTotalCell");
+
+    const liveResultEl = document.getElementById("liveResult");
+    const formulaTextEl = document.getElementById("formulaText");
+    const addToBoqBtn = document.getElementById("addToBoqBtn");
+    const exportSheetExcelBtn = document.getElementById("exportSheetExcelBtn");
+    const exportSheetPdfBtn = document.getElementById("exportSheetPdfBtn");
+    const topPdfBtn = document.getElementById("topPdfBtn");
+    const topExcelBtn = document.getElementById("topExcelBtn");
+
+    const tonnagePanel = document.getElementById("tonnagePanel");
+    const tonnagePanelTitle = document.getElementById("tonnagePanelTitle");
+    const densityInputEl = document.getElementById("densityInput");
+    const tonsReadoutEl = document.getElementById("tonsReadout");
+    const tonFormulaTextEl = document.getElementById("tonFormulaText");
+    const unitPriceInputEl = document.getElementById("unitPriceInput");
+    const priceUnitSelectEl = document.getElementById("priceUnitSelect");
+    const liveCostResultEl = document.getElementById("liveCostResult");
+
+    const totalM3El = document.getElementById("totalM3");
+    const totalM2El = document.getElementById("totalM2");
+    const totalTonsEl = document.getElementById("totalTons");
+    const totalCostEl = document.getElementById("totalCost");
+    const tableContainer = document.getElementById("tableContainer");
+    const exportBoqExcelBtn = document.getElementById("exportBoqExcelBtn");
+    const exportBoqPdfBtn = document.getElementById("exportBoqPdfBtn");
+    const clearAllBtn = document.getElementById("clearAllBtn");
+
+    const pdfModal = document.getElementById("pdfModal");
+    const reportPaperEl = document.getElementById("reportPaper");
+    const closePdfModalBtn = document.getElementById("closePdfModalBtn");
+    const modalDownloadPdfBtn = document.getElementById("modalDownloadPdfBtn");
+    const modalPrintBtn = document.getElementById("modalPrintBtn");
+
+    const installModal = document.getElementById("installModal");
+    const openInstallBtn = document.getElementById("openInstallBtn");
+    const closeInstallModalBtn = document.getElementById("closeInstallModalBtn");
+    const closeInstallModalBtn2 = document.getElementById("closeInstallModalBtn2");
+    const toastEl = document.getElementById("toast");
+
+    function createInitialRows() {
+      return [
+        { id: 1, length: "", width: "", thickness: "" },
+        { id: 2, length: "", width: "", thickness: "" },
+        { id: 3, length: "", width: "", thickness: "" }
+      ];
+    }
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // Storage unavailable
+      }
+    }
+
+    function loadDraft() {
+      const saved = loadJson(STORAGE_KEY_DRAFT, null);
+      if (saved && typeof saved === "object") {
+        state = {
+          ...state,
+          ...saved,
+          rows: Array.isArray(saved.rows) && saved.rows.length > 0 ? saved.rows : createInitialRows(),
+          items: Array.isArray(saved.items) ? saved.items : []
+        };
+      }
+    }
+
+    function saveDraft() {
+      saveJson(STORAGE_KEY_DRAFT, state);
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    function formatNum(num, digits = 2) {
+      return Number(num || 0).toLocaleString("en-US", {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits
+      });
+    }
+
+    function roundNum(num, digits = 2) {
+      const f = Math.pow(10, digits);
+      return Math.round((Number(num) || 0) * f) / f;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getActiveMaterialName() {
+      if (state.material === "مخصص") {
+        return state.customMaterial.trim() || "بند مخصص";
+      }
+      return state.material;
+    }
+
+    /* ========= Projects Management ========= */
+    function getTotalsForItems(list) {
+      let sumM3 = 0;
+      let sumM2 = 0;
+      let sumTons = 0;
+      let sumCost = 0;
+      (list || []).forEach((item) => {
+        if (item.mode === "m3") sumM3 += Number(item.total) || 0;
+        else sumM2 += Number(item.total) || 0;
+        sumTons += Number(item.tons) || 0;
+        sumCost += Number(item.cost) || 0;
+      });
+      return { sumM3, sumM2, sumTons, sumCost };
+    }
+
+    function saveCurrentProject() {
+      const name = state.projectName.trim() || `مشروع ${state.reportDate || ""}`;
+      state.projectName = name;
+      projectNameEl.value = name;
+
+      const snapshot = {
+        id: state.activeProjectId || Date.now(),
+        name,
+        updatedAt: new Date().toISOString().slice(0, 10),
+        mode: state.mode,
+        reportDate: state.reportDate,
+        material: state.material,
+        customMaterial: state.customMaterial,
+        note: state.note,
+        thicknessUnit: state.thicknessUnit,
+        density: state.density,
+        unitPrice: state.unitPrice,
+        priceUnit: state.priceUnit,
+        rows: JSON.parse(JSON.stringify(state.rows)),
+        items: JSON.parse(JSON.stringify(state.items))
+      };
+
+      const existingIdx = projects.findIndex((p) => p.id === snapshot.id);
+      if (existingIdx >= 0) {
+        projects[existingIdx] = snapshot;
+        showToast(`تم تحديث المشروع: ${name}`);
+      } else {
+        projects.unshift(snapshot);
+        showToast(`تم حفظ المشروع: ${name}`);
+      }
+
+      state.activeProjectId = snapshot.id;
+      saveJson(STORAGE_KEY_PROJECTS, projects);
+      saveDraft();
+      renderProjects();
+    }
+
+    function loadProjectById(id) {
+      const proj = projects.find((p) => p.id === id);
+      if (!proj) return;
+
+      state = {
+        activeProjectId: proj.id,
+        mode: proj.mode || "m3",
+        projectName: proj.name || "",
+        reportDate: proj.reportDate || new Date().toISOString().slice(0, 10),
+        material: proj.material || "رمل",
+        customMaterial: proj.customMaterial || "",
+        note: proj.note || "",
+        thicknessUnit: proj.thicknessUnit || "cm",
+        density: proj.density ?? (DEFAULT_DENSITIES[proj.material] || 1.8),
+        unitPrice: proj.unitPrice || "",
+        priceUnit: proj.priceUnit || (proj.mode === "m2" ? "m2" : proj.material === "أسفلت" ? "ton" : "m3"),
+        rows: Array.isArray(proj.rows) && proj.rows.length > 0 ? JSON.parse(JSON.stringify(proj.rows)) : createInitialRows(),
+        items: Array.isArray(proj.items) ? JSON.parse(JSON.stringify(proj.items)) : []
+      };
+
+      saveDraft();
+      syncControlsFromState();
+      renderSheetRows();
+      updateSheetCalculations();
+      renderBoqTable();
+      renderProjects();
+      showToast(`تم فتح المشروع: ${proj.name}`);
+    }
+
+    function startNewProject() {
+      state = {
+        activeProjectId: null,
+        mode: "m3",
+        projectName: "",
+        reportDate: new Date().toISOString().slice(0, 10),
+        material: "رمل",
+        customMaterial: "",
+        note: "",
+        thicknessUnit: "cm",
+        density: 1.60,
+        unitPrice: "",
+        priceUnit: "m3",
+        rows: createInitialRows(),
+        items: []
+      };
+      saveDraft();
+      syncControlsFromState();
+      renderSheetRows();
+      updateSheetCalculations();
+      renderBoqTable();
+      renderProjects();
+      projectNameEl.focus();
+      showToast("تم فتح مشروع جديد فارغ");
+    }
+
+    function handleDeleteProject(id) {
+      if (pendingDeleteProjId !== id) {
+        pendingDeleteProjId = id;
+        clearTimeout(deleteProjTimer);
+        deleteProjTimer = setTimeout(() => {
+          pendingDeleteProjId = null;
+          renderProjects();
+        }, 3000);
+        renderProjects();
+        return;
+      }
+
+      projects = projects.filter((p) => p.id !== id);
+      if (state.activeProjectId === id) {
+        state.activeProjectId = null;
+        saveDraft();
+      }
+      pendingDeleteProjId = null;
+      saveJson(STORAGE_KEY_PROJECTS, projects);
+      renderProjects();
+      showToast("تم حذف المشروع");
+    }
+
+    function renderProjects() {
+      const activeProj = projects.find((p) => p.id === state.activeProjectId);
+      activeProjectLabel.textContent = activeProj ? activeProj.name : "مشروع غير محفوظ بعد";
+
+      if (projects.length === 0) {
+        projectsListEl.innerHTML =
+          '<div class="empty-state" style="grid-column:1/-1;padding:12px;">لا توجد مشاريع محفوظة بعد — اكتب اسم المشروع واضغط «حفظ المشروع».</div>';
+        return;
+      }
+
+      projectsListEl.innerHTML = projects
+        .map((p) => {
+          const totals = getTotalsForItems(p.items);
+          const isAct = p.id === state.activeProjectId;
+          const isConfirm = pendingDeleteProjId === p.id;
+          return `
+            <div class="proj-card ${isAct ? "active-proj" : ""}">
+              <div class="proj-name">${escapeHtml(p.name)}</div>
+              <div class="proj-meta">
+                <span>${escapeHtml(p.reportDate || p.updatedAt || "—")}</span>
+                <span>• ${p.items.length} بنود</span>
+                <span>• ${formatNum(totals.sumM3)} م³</span>
+                <span>• ${formatNum(totals.sumM2)} م²</span>
+              </div>
+              <div class="proj-actions">
+                <button type="button" class="btn btn-soft-primary" data-load-proj="${p.id}">فتح</button>
+                <button type="button" class="btn btn-danger-soft" data-del-proj="${p.id}">${isConfirm ? "تأكيد؟" : "حذف"}</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    /* ========= UI Sync & Sheet Calculations ========= */
+    function syncControlsFromState() {
+      modeVolumeBtn.classList.toggle("active", state.mode === "m3");
+      modeAreaBtn.classList.toggle("active", state.mode === "m2");
+      projectNameEl.value = state.projectName;
+      reportDateEl.value = state.reportDate;
+      materialEl.value = state.material;
+      customMaterialEl.value = state.customMaterial;
+      customMatInputWrap.classList.toggle("hidden", state.material !== "مخصص");
+      noteEl.value = state.note;
+      thicknessUnitEl.value = state.thicknessUnit;
+      thicknessUnitWrap.classList.toggle("hidden", state.mode === "m2");
+      thThickness.classList.toggle("hidden", state.mode === "m2");
+      avgThickFooterCell.classList.toggle("hidden", state.mode === "m2");
+      thUnitLabel.textContent = state.thicknessUnit === "cm" ? "سم" : "م";
+      thQty.textContent = state.mode === "m3" ? "المكعب (م³)" : "المسطح (م²)";
+      tonnagePanel.classList.toggle("hidden", state.mode === "m2");
+      tonnagePanelTitle.textContent =
+        state.material === "أسفلت"
+          ? "حساب طن الأسفلت (تلقائي)"
+          : `حساب الوزن بالطن (${getActiveMaterialName()})`;
+      densityInputEl.value = state.density;
+      unitPriceInputEl.value = state.unitPrice;
+      priceUnitSelectEl.value = state.priceUnit;
+    }
+
+    function renderSheetRows() {
+      sheetBody.innerHTML = state.rows
+        .map((r, idx) => {
+          const thickCell =
+            state.mode === "m3"
+              ? `<td><input type="number" inputmode="decimal" min="0" step="any" class="cell-input" data-idx="${idx}" data-field="thickness" value="${escapeHtml(r.thickness)}" placeholder="${idx === 0 ? "15" : "نفس الأول"}" /></td>`
+              : "";
+          return `
+            <tr>
+              <td class="idx-col">${idx + 1}</td>
+              <td><input type="number" inputmode="decimal" min="0" step="any" class="cell-input" data-idx="${idx}" data-field="length" value="${escapeHtml(r.length)}" placeholder="${idx === 0 ? "50" : "نفس الأول"}" /></td>
+              <td><input type="number" inputmode="decimal" min="0" step="any" class="cell-input" data-idx="${idx}" data-field="width" value="${escapeHtml(r.width)}" placeholder="6.5" /></td>
+              <td class="calc-cell calc-avg" id="rowAvg_${idx}">—</td>
+              ${thickCell}
+              <td class="calc-cell calc-qty" id="rowQty_${idx}">0.00</td>
+              <td><button type="button" class="btn-row-del" data-del-idx="${idx}" title="حذف الصف">×</button></td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function computeSheetData() {
+      const validWidths = state.rows
+        .map((r) => parseFloat(r.width))
+        .filter((v) => Number.isFinite(v) && v > 0);
+
+      const overallAvgWidth =
+        validWidths.length > 0
+          ? validWidths.reduce((a, b) => a + b, 0) / validWidths.length
+          : 0;
+
+      const unitFactor = state.thicknessUnit === "cm" ? 0.01 : 1;
+      const firstValidLength =
+        state.rows.map((r) => parseFloat(r.length)).find((v) => Number.isFinite(v) && v > 0) || 0;
+      const firstValidThickRaw =
+        state.rows.map((r) => parseFloat(r.thickness)).find((v) => Number.isFinite(v) && v > 0) || 0;
+
+      const computedRows = state.rows.map((r) => {
+        const lRaw = parseFloat(r.length);
+        const wRaw = parseFloat(r.width);
+        const tRaw = parseFloat(r.thickness);
+
+        const hasL = Number.isFinite(lRaw) && lRaw > 0;
+        const hasW = Number.isFinite(wRaw) && wRaw > 0;
+        const hasT = Number.isFinite(tRaw) && tRaw > 0;
+
+        const usedL = hasL ? lRaw : firstValidLength;
+        const usedTRaw = hasT ? tRaw : firstValidThickRaw;
+        const usedTM = usedTRaw * unitFactor;
+        const isRowActive = hasL || hasW || (state.mode === "m3" && hasT);
+
+        const rowQty =
+          isRowActive && usedL > 0 && overallAvgWidth > 0
+            ? state.mode === "m3"
+              ? usedL * overallAvgWidth * usedTM
+              : usedL * overallAvgWidth
+            : 0;
+
+        return {
+          rawLength: hasL ? lRaw : null,
+          rawWidth: hasW ? wRaw : null,
+          rawThick: hasT ? tRaw : null,
+          usedL,
+          usedTRaw,
+          usedTM,
+          avgWidth: overallAvgWidth,
+          rowQty,
+          isRowActive
+        };
+      });
+
+      const explicitLengths = computedRows.filter((c) => c.rawLength !== null).map((c) => c.rawLength);
+      const sumLengths = explicitLengths.reduce((a, b) => a + b, 0);
+
+      let grandTotal = 0;
+      if (explicitLengths.length > 1) {
+        grandTotal = computedRows
+          .filter((c) => c.rawLength !== null)
+          .reduce((acc, c) => acc + c.rowQty, 0);
+      } else {
+        const thickM = firstValidThickRaw * unitFactor;
+        if (firstValidLength > 0 && overallAvgWidth > 0) {
+          grandTotal =
+            state.mode === "m3"
+              ? firstValidLength * overallAvgWidth * thickM
+              : firstValidLength * overallAvgWidth;
+        }
+      }
+
+      const validThicks = state.rows
+        .map((r) => parseFloat(r.thickness))
+        .filter((v) => Number.isFinite(v) && v > 0);
+      const avgThickRaw =
+        validThicks.length > 0
+          ? validThicks.reduce((a, b) => a + b, 0) / validThicks.length
+          : 0;
+
+      return {
+        computedRows,
+        validWidthCount: validWidths.length,
+        overallAvgWidth,
+        firstValidLength,
+        explicitLengthCount: explicitLengths.length,
+        sumLengths,
+        avgThickRaw,
+        firstValidThickRaw,
+        grandTotal,
+        unitFactor
+      };
+    }
+
+    function updateSheetCalculations() {
+      const data = computeSheetData();
+      const unitLabel = state.mode === "m3" ? "م³" : "م²";
+      const thickUnitShort = state.thicknessUnit === "cm" ? "سم" : "م";
+
+      data.computedRows.forEach((c, idx) => {
+        const avgCell = document.getElementById(`rowAvg_${idx}`);
+        const qtyCell = document.getElementById(`rowQty_${idx}`);
+        if (avgCell) {
+          avgCell.textContent =
+            data.overallAvgWidth > 0 && c.isRowActive ? formatNum(data.overallAvgWidth) : "—";
+        }
+        if (qtyCell) {
+          qtyCell.textContent = formatNum(c.rowQty);
+        }
+      });
+
+      sumLengthCell.textContent =
+        data.explicitLengthCount > 1
+          ? `${formatNum(data.sumLengths)} م`
+          : `${formatNum(data.firstValidLength)} م`;
+      countWidthCell.textContent = `${data.validWidthCount} قراءات`;
+      avgWidthFooterCell.textContent = `${formatNum(data.overallAvgWidth)} م`;
+      avgThickFooterCell.textContent =
+        data.avgThickRaw > 0 ? `${formatNum(data.avgThickRaw)} ${thickUnitShort}` : "—";
+      sheetTotalCell.textContent = `${formatNum(data.grandTotal)} ${unitLabel}`;
+      liveResultEl.textContent = `${formatNum(data.grandTotal)} ${unitLabel}`;
+
+      const density = Math.max(0, parseFloat(state.density) || 0);
+      const tons = state.mode === "m3" ? data.grandTotal * density : 0;
+      tonsReadoutEl.value = `${formatNum(tons)} طن`;
+      tonFormulaTextEl.textContent =
+        state.mode === "m3" && data.grandTotal > 0
+          ? `${formatNum(data.grandTotal)} م³ × ${density.toFixed(2)} = ${formatNum(tons)} طن`
+          : "الحجم (م³) × الكثافة";
+
+      const unitPrice = Math.max(0, parseFloat(state.unitPrice) || 0);
+      let costQty = 0;
+      if (state.priceUnit === "ton") costQty = tons;
+      else if (state.priceUnit === "m3" && state.mode === "m3") costQty = data.grandTotal;
+      else if (state.priceUnit === "m2" && state.mode === "m2") costQty = data.grandTotal;
+      else costQty = data.grandTotal;
+      const liveCost = unitPrice > 0 ? costQty * unitPrice : 0;
+      liveCostResultEl.textContent = `${formatNum(liveCost)} ج.م`;
+
+      if (data.grandTotal <= 0) {
+        formulaTextEl.textContent =
+          state.mode === "m3"
+            ? "أدخل الطول والعرض والسُمك داخل الشيت لبدء الحساب"
+            : "أدخل الطول والعرض داخل الشيت لبدء الحساب";
+        return;
+      }
+
+      if (data.explicitLengthCount > 1) {
+        formulaTextEl.textContent = `مجموع ${data.explicitLengthCount} قطاعات بمتوسط عرض ${formatNum(data.overallAvgWidth)} م (${data.validWidthCount} قراءات)`;
+      } else {
+        const thickM = data.firstValidThickRaw * data.unitFactor;
+        formulaTextEl.textContent =
+          state.mode === "m3"
+            ? `الطول ${formatNum(data.firstValidLength)} م × متوسط العرض ${formatNum(data.overallAvgWidth)} م × السُمك ${thickM.toFixed(3)} م`
+            : `الطول ${formatNum(data.firstValidLength)} م × متوسط العرض ${formatNum(data.overallAvgWidth)} م`;
+      }
+    }
+
+    function addRow(focusField = null) {
+      state.rows.push({ id: Date.now() + Math.random(), length: "", width: "", thickness: "" });
+      saveDraft();
+      renderSheetRows();
+      updateSheetCalculations();
+      if (focusField) {
+        const el = sheetBody.querySelector(
+          `input[data-idx="${state.rows.length - 1}"][data-field="${focusField}"]`
+        );
+        if (el) el.focus();
+      }
+    }
+
+    function addSheetToBoq() {
+      const data = computeSheetData();
+      if (data.firstValidLength <= 0) {
+        showToast("أدخل الطول أولاً داخل الشيت");
+        return;
+      }
+      if (data.validWidthCount === 0) {
+        showToast("أدخل قراءة عرض واحدة على الأقل");
+        return;
+      }
+      if (state.mode === "m3" && data.firstValidThickRaw <= 0) {
+        showToast("أدخل السُمك لحساب المكعب (م³)");
+        return;
+      }
+
+      const thickUnitShort = state.thicknessUnit === "cm" ? "سم" : "م";
+      const displayLength =
+        data.explicitLengthCount > 1 ? data.sumLengths : data.firstValidLength;
+
+      const density = Math.max(0, parseFloat(state.density) || 0);
+      const tons = state.mode === "m3" ? roundNum(data.grandTotal * density) : 0;
+      const unitPrice = Math.max(0, parseFloat(state.unitPrice) || 0);
+      let costQty = data.grandTotal;
+      if (state.priceUnit === "ton") costQty = state.mode === "m3" ? data.grandTotal * density : 0;
+      const cost = unitPrice > 0 ? roundNum(costQty * unitPrice) : 0;
+      const priceUnitLabel = state.priceUnit === "ton" ? "طن" : state.priceUnit === "m2" ? "م²" : "م³";
+
+      state.items.push({
+        id: Date.now(),
+        material: getActiveMaterialName(),
+        note: state.note.trim(),
+        mode: state.mode,
+        length: roundNum(displayLength),
+        avgWidth: roundNum(data.overallAvgWidth),
+        widthCount: data.validWidthCount,
+        thicknessText: state.mode === "m3" ? `${formatNum(data.avgThickRaw)} ${thickUnitShort}` : "—",
+        total: roundNum(data.grandTotal),
+        density: state.mode === "m3" ? density : 0,
+        tons,
+        unitPrice,
+        priceUnitLabel,
+        cost
+      });
+
+      state.note = "";
+      noteEl.value = "";
+      saveDraft();
+      renderBoqTable();
+      showToast("تمت إضافة البند إلى جدول الحصر المجمع");
+    }
+
+    function deleteBoqItem(id) {
+      state.items = state.items.filter((item) => item.id !== id);
+      saveDraft();
+      renderBoqTable();
+      showToast("تم حذف البند");
+    }
+
+    function resetClearConfirm() {
+      awaitingClearConfirm = false;
+      clearAllBtn.textContent = "مسح الكل";
+      clearTimeout(confirmClearTimer);
+    }
+
+    function handleClearAll() {
+      if (!awaitingClearConfirm) {
+        awaitingClearConfirm = true;
+        clearAllBtn.textContent = "تأكيد المسح؟";
+        confirmClearTimer = setTimeout(resetClearConfirm, 3000);
+        return;
+      }
+      state.items = [];
+      saveDraft();
+      renderBoqTable();
+      resetClearConfirm();
+      showToast("تم مسح جميع البنود");
+    }
+
+    function renderBoqTable() {
+      const { sumM3, sumM2, sumTons, sumCost } = getTotalsForItems(state.items);
+      totalM3El.textContent = `${formatNum(sumM3)} م³`;
+      totalM2El.textContent = `${formatNum(sumM2)} م²`;
+      totalTonsEl.textContent = `${formatNum(sumTons)} طن`;
+      totalCostEl.textContent = `${formatNum(sumCost)} ج.م`;
+
+      const hasItems = state.items.length > 0;
+      clearAllBtn.classList.toggle("hidden", !hasItems);
+      exportBoqExcelBtn.classList.toggle("hidden", !hasItems);
+      exportBoqPdfBtn.classList.toggle("hidden", !hasItems);
+
+      if (!hasItems) {
+        tableContainer.innerHTML =
+          '<div class="empty-state">لا توجد بنود مضافة بعد — احسب في الشيت بالأعلى ثم اضغط "إضافة النتيجة".</div>';
+        return;
+      }
+
+      const bodyRows = state.items
+        .map((item) => {
+          const badge =
+            item.mode === "m3"
+              ? '<span class="badge badge-m3">مكعب م³</span>'
+              : '<span class="badge badge-m2">مسطح م²</span>';
+          const desc = item.note ? ` — ${escapeHtml(item.note)}` : "";
+          const tonsCell = item.tons > 0 ? `${formatNum(item.tons)} طن` : "—";
+          const priceCell = item.cost > 0 ? `${formatNum(item.cost)} ج.م` : "—";
+          return `
+            <tr>
+              <td><strong>${escapeHtml(item.material)}</strong>${desc}</td>
+              <td>${badge}</td>
+              <td>${formatNum(item.length)} م</td>
+              <td>${formatNum(item.avgWidth)} م (${item.widthCount})</td>
+              <td>${escapeHtml(item.thicknessText)}</td>
+              <td><strong>${formatNum(item.total)}</strong></td>
+              <td style="color:#b45309;font-weight:700;">${tonsCell}</td>
+              <td style="color:#15803d;font-weight:700;">${priceCell}</td>
+              <td><button type="button" class="btn-del" data-id="${item.id}">حذف</button></td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      tableContainer.innerHTML = `
+        <table class="boq-table">
+          <thead>
+            <tr>
+              <th>البند</th>
+              <th>الوحدة</th>
+              <th>الطول</th>
+              <th>متوسط العرض</th>
+              <th>السُمك</th>
+              <th>الكمية</th>
+              <th>الوزن (طن)</th>
+              <th>التكلفة</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody>${bodyRows}</tbody>
+          <tfoot>
+            <tr>
+              <td colspan="5">الإجمالي الكلي</td>
+              <td>${formatNum(sumM3)} م³ | ${formatNum(sumM2)} م²</td>
+              <td>${formatNum(sumTons)} طن</td>
+              <td colspan="2">${formatNum(sumCost)} ج.م</td>
+            </tr>
+          </tfoot>
+        </table>
+      `;
+    }
+
+    /* ========= Real Excel (.xlsx) Export ========= */
+    function exportWorkbook(sheetData, sheetName, filename, colWidths) {
+      if (typeof XLSX !== "undefined" && XLSX && XLSX.utils) {
+        try {
+          const wb = XLSX.utils.book_new();
+          wb.Workbook = { Views: [{ RTL: true }] };
+          const ws = XLSX.utils.aoa_to_sheet(sheetData);
+          ws["!views"] = [{ rightToLeft: true }];
+          ws["!cols"] = colWidths.map((wch) => ({ wch }));
+          XLSX.utils.book_append_sheet(wb, ws, sheetName);
+
+          const wbOut = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+          const blob = new Blob([wbOut], {
+            type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          });
+          triggerDownload(blob, filename);
+          showToast(`تم تصدير ملف Excel: ${filename}`);
+          return;
+        } catch (err) {
+          // Fall back to CSV
+        }
+      }
+
+      const csv =
+        "\uFEFF" +
+        sheetData
+          .map((row) =>
+            row.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(",")
+          )
+          .join("\r\n");
+      const csvName = filename.replace(/\.xlsx$/i, ".csv");
+      triggerDownload(new Blob([csv], { type: "text/csv;charset=utf-8;" }), csvName);
+      showToast(`تم التصدير بصيغة متوافقة مع Excel (${csvName})`);
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 300);
+    }
+
+    function buildSheetAoa() {
+      const data = computeSheetData();
+      if (data.grandTotal <= 0) return null;
+
+      const unitLabel = state.mode === "m3" ? "م³" : "م²";
+      const thickUnitShort = state.thicknessUnit === "cm" ? "سم" : "م";
+      const headerRow =
+        state.mode === "m3"
+          ? ["م", "الطول (م)", "العرض (م)", "متوسط العرض (م)", `السُمك (${thickUnitShort})`, `المكعب (${unitLabel})`]
+          : ["م", "الطول (م)", "العرض (م)", "متوسط العرض (م)", `المسطح (${unitLabel})`];
+
+      const aoa = [
+        ["حصر كميات", "", ENGINEER_NAME],
+        ["المشروع", state.projectName.trim() || "—", "التاريخ", state.reportDate || "—"],
+        ["البند", getActiveMaterialName(), "الوصف", state.note.trim() || "—"],
+        [],
+        headerRow
+      ];
+
+      let serial = 0;
+      data.computedRows.forEach((c) => {
+        if (!c.isRowActive) return;
+        serial += 1;
+        if (state.mode === "m3") {
+          aoa.push([
+            serial,
+            roundNum(c.rawLength !== null ? c.rawLength : c.usedL),
+            c.rawWidth !== null ? roundNum(c.rawWidth) : "",
+            roundNum(data.overallAvgWidth),
+            roundNum(c.rawThick !== null ? c.rawThick : c.usedTRaw),
+            roundNum(c.rowQty)
+          ]);
+        } else {
+          aoa.push([
+            serial,
+            roundNum(c.rawLength !== null ? c.rawLength : c.usedL),
+            c.rawWidth !== null ? roundNum(c.rawWidth) : "",
+            roundNum(data.overallAvgWidth),
+            roundNum(c.rowQty)
+          ]);
+        }
+      });
+
+      aoa.push([]);
+      const totalLen = data.explicitLengthCount > 1 ? data.sumLengths : data.firstValidLength;
+      const density = Math.max(0, parseFloat(state.density) || 0);
+      const tons = state.mode === "m3" ? roundNum(data.grandTotal * density) : 0;
+      const unitPrice = Math.max(0, parseFloat(state.unitPrice) || 0);
+      const costQty = state.priceUnit === "ton" ? tons : data.grandTotal;
+      const cost = unitPrice > 0 ? roundNum(costQty * unitPrice) : 0;
+
+      if (state.mode === "m3") {
+        aoa.push([
+          "الإجمالي",
+          roundNum(totalLen),
+          `${data.validWidthCount} قراءات`,
+          roundNum(data.overallAvgWidth),
+          roundNum(data.avgThickRaw),
+          roundNum(data.grandTotal)
+        ]);
+        aoa.push(["الكثافة (طن/م³)", density, "الوزن (طن)", tons]);
+      } else {
+        aoa.push([
+          "الإجمالي",
+          roundNum(totalLen),
+          `${data.validWidthCount} قراءات`,
+          roundNum(data.overallAvgWidth),
+          roundNum(data.grandTotal)
+        ]);
+      }
+      if (unitPrice > 0) {
+        const pUnit = state.priceUnit === "ton" ? "طن" : state.priceUnit === "m2" ? "م²" : "م³";
+        aoa.push([`سعر الوحدة (${pUnit})`, unitPrice, "التكلفة الإجمالية (ج.م)", cost]);
+      }
+
+      return aoa;
+    }
+
+    function exportCurrentSheetExcel() {
+      const aoa = buildSheetAoa();
+      if (!aoa) {
+        showToast("أدخل بيانات في الشيت أولاً قبل التصدير");
+        return;
+      }
+      const widths = state.mode === "m3" ? [10, 14, 14, 18, 14, 16] : [10, 14, 14, 18, 16];
+      exportWorkbook(aoa, "حصر كميات", `hasr_sheet_${state.reportDate || "report"}.xlsx`, widths);
+    }
+
+    function exportBoqExcel() {
+      if (state.items.length === 0) {
+        showToast("جدول الحصر المجمع فاضي");
+        return;
+      }
+
+      const { sumM3, sumM2, sumTons, sumCost } = getTotalsForItems(state.items);
+      const aoa = [
+        ["حصر كميات — الجدول المجمع", "", ENGINEER_NAME],
+        ["المشروع", state.projectName.trim() || "—", "التاريخ", state.reportDate || "—"],
+        [],
+        ["م", "البند", "الوصف", "النوع", "الطول (م)", "متوسط العرض (م)", "عدد القراءات", "السُمك", "الكمية", "الوزن (طن)", "سعر الوحدة", "التكلفة (ج.م)"]
+      ];
+
+      state.items.forEach((item, i) => {
+        aoa.push([
+          i + 1,
+          item.material,
+          item.note || "—",
+          item.mode === "m3" ? "مكعب م³" : "مسطح م²",
+          roundNum(item.length),
+          roundNum(item.avgWidth),
+          item.widthCount,
+          item.thicknessText,
+          roundNum(item.total),
+          item.tons > 0 ? roundNum(item.tons) : "",
+          item.unitPrice > 0 ? `${item.unitPrice} / ${item.priceUnitLabel || ""}` : "",
+          item.cost > 0 ? roundNum(item.cost) : ""
+        ]);
+      });
+
+      aoa.push([]);
+      aoa.push(["إجمالي المكعب (م³)", roundNum(sumM3), "إجمالي المسطح (م²)", roundNum(sumM2), "إجمالي الطن", roundNum(sumTons), "إجمالي التكلفة (ج.م)", roundNum(sumCost)]);
+
+      exportWorkbook(
+        aoa,
+        "الحصر المجمع",
+        `hasr_boq_${state.reportDate || "report"}.xlsx`,
+        [8, 16, 20, 12, 12, 15, 12, 12, 13, 13, 13, 15]
+      );
+    }
+
+    function copySheetAsTsv() {
+      const aoa = buildSheetAoa();
+      if (!aoa) {
+        showToast("أدخل بيانات في الشيت أولاً للنسخ");
+        return;
+      }
+      const tsv = aoa.map((row) => row.join("\t")).join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(tsv)
+          .then(() => showToast("تم نسخ الشيت — الصقه مباشرة في Excel"))
+          .catch(() => fallbackCopyText(tsv));
+      } else {
+        fallbackCopyText(tsv);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("تم نسخ الشيت — الصقه مباشرة في Excel");
+      } catch (e) {
+        showToast("تعذّر النسخ التلقائي");
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* ========= Real PDF Export (html2canvas + jsPDF) + Preview Modal ========= */
+    function buildReportHtml(scope) {
+      const data = computeSheetData();
+      const includeSheet = scope === "sheet" || (scope === "auto" && data.grandTotal > 0);
+      const includeBoq = scope === "boq" || (scope === "auto" && state.items.length > 0);
+
+      if (!includeSheet && !includeBoq) return null;
+      if (scope === "sheet" && data.grandTotal <= 0) return null;
+      if (scope === "boq" && state.items.length === 0) return null;
+
+      const thickUnitShort = state.thicknessUnit === "cm" ? "سم" : "م";
+      const unitLabel = state.mode === "m3" ? "م³" : "م²";
+
+      let html = `
+        <div class="report-head">
+          <div>
+            <h2>حصر كميات</h2>
+            <div class="eng-line">${ENGINEER_NAME}</div>
+          </div>
+          <div style="text-align:left;font-size:0.86rem;color:#334155;">
+            <div>التاريخ: <strong>${escapeHtml(state.reportDate || "—")}</strong></div>
+          </div>
+        </div>
+        <div class="report-meta">
+          <div><strong>المشروع:</strong> ${escapeHtml(state.projectName.trim() || "—")}</div>
+          <div><strong>البند:</strong> ${escapeHtml(getActiveMaterialName())}</div>
+          <div><strong>الوصف:</strong> ${escapeHtml(state.note.trim() || "—")}</div>
+        </div>
+      `;
+
+      if (includeSheet && data.grandTotal > 0) {
+        const sheetRowsHtml = data.computedRows
+          .filter((c) => c.isRowActive)
+          .map(
+            (c, i) => `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${formatNum(c.rawLength !== null ? c.rawLength : c.usedL)}</td>
+              <td>${c.rawWidth !== null ? formatNum(c.rawWidth) : "—"}</td>
+              <td>${formatNum(data.overallAvgWidth)}</td>
+              ${state.mode === "m3" ? `<td>${formatNum(c.rawThick !== null ? c.rawThick : c.usedTRaw)}</td>` : ""}
+              <td><strong>${formatNum(c.rowQty)}</strong></td>
+            </tr>`
+          )
+          .join("");
+
+        const totalLen = data.explicitLengthCount > 1 ? data.sumLengths : data.firstValidLength;
+        html += `
+          <div class="report-sec-title">تفاصيل شيت الحصر (${state.mode === "m3" ? "مكعب م³" : "مسطح م²"})</div>
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>م</th>
+                <th>الطول (م)</th>
+                <th>العرض (م)</th>
+                <th>متوسط العرض (م)</th>
+                ${state.mode === "m3" ? `<th>السُمك (${thickUnitShort})</th>` : ""}
+                <th>الكمية (${unitLabel})</th>
+              </tr>
+            </thead>
+            <tbody>${sheetRowsHtml}</tbody>
+            <tfoot>
+              <tr>
+                <td>الإجمالي</td>
+                <td>${formatNum(totalLen)} م</td>
+                <td>${data.validWidthCount} قراءات</td>
+                <td>${formatNum(data.overallAvgWidth)} م</td>
+                ${state.mode === "m3" ? `<td>${formatNum(data.avgThickRaw)} ${thickUnitShort}</td>` : ""}
+                <td>${formatNum(data.grandTotal)} ${unitLabel}</td>
+              </tr>
+            </tfoot>
+          </table>
+          ${
+            state.mode === "m3"
+              ? `<div style="font-size:0.86rem;margin-bottom:8px;color:#78350f;font-weight:700;">الوزن بالطن (الكثافة ${parseFloat(state.density || 0).toFixed(2)} طن/م³): ${formatNum(data.grandTotal * (parseFloat(state.density) || 0))} طن</div>`
+              : ""
+          }
+          ${
+            (parseFloat(state.unitPrice) || 0) > 0
+              ? `<div style="font-size:0.86rem;margin-bottom:8px;color:#15803d;font-weight:700;">التكلفة التقديرية (سعر الوحدة ${formatNum(state.unitPrice)} ج.م / ${state.priceUnit === "ton" ? "طن" : state.priceUnit === "m2" ? "م²" : "م³"}): ${formatNum((state.priceUnit === "ton" ? data.grandTotal * (parseFloat(state.density) || 0) : data.grandTotal) * (parseFloat(state.unitPrice) || 0))} ج.م</div>`
+              : ""
+          }
+        `;
+      }
+
+      if (includeBoq && state.items.length > 0) {
+        const { sumM3, sumM2, sumTons, sumCost } = getTotalsForItems(state.items);
+        const boqRowsHtml = state.items
+          .map(
+            (item, i) => `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${escapeHtml(item.material)}${item.note ? " — " + escapeHtml(item.note) : ""}</td>
+              <td>${item.mode === "m3" ? "مكعب م³" : "مسطح م²"}</td>
+              <td>${formatNum(item.length)}</td>
+              <td>${formatNum(item.avgWidth)} (${item.widthCount})</td>
+              <td>${escapeHtml(item.thicknessText)}</td>
+              <td><strong>${formatNum(item.total)}</strong></td>
+              <td>${item.tons > 0 ? formatNum(item.tons) + " طن" : "—"}</td>
+              <td>${item.cost > 0 ? formatNum(item.cost) + " ج.م" : "—"}</td>
+            </tr>`
+          )
+          .join("");
+
+        html += `
+          <div class="report-sec-title">جدول الحصر المجمع</div>
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>م</th>
+                <th>البند</th>
+                <th>النوع</th>
+                <th>الطول (م)</th>
+                <th>متوسط العرض (م)</th>
+                <th>السُمك</th>
+                <th>الكمية</th>
+                <th>الوزن</th>
+                <th>التكلفة</th>
+              </tr>
+            </thead>
+            <tbody>${boqRowsHtml}</tbody>
+            <tfoot>
+              <tr>
+                <td colspan="6">الإجمالي الكلي</td>
+                <td>${formatNum(sumM3)} م³ | ${formatNum(sumM2)} م²</td>
+                <td>${formatNum(sumTons)} طن</td>
+                <td>${formatNum(sumCost)} ج.م</td>
+              </tr>
+            </tfoot>
+          </table>
+        `;
+      }
+
+      html += `
+        <div class="report-sigs">
+          <div>إعداد: ${ENGINEER_NAME}<div class="sig-box">التوقيع</div></div>
+          <div>اعتماد<div class="sig-box">التوقيع</div></div>
+        </div>
+      `;
+
+      return html;
+    }
+
+    function openPdfModal(scope) {
+      currentPdfScope = scope;
+      const html = buildReportHtml(scope);
+      if (!html) {
+        showToast("أدخل بيانات في الشيت أو الجدول أولاً لإنشاء التقرير");
+        return;
+      }
+      reportPaperEl.innerHTML = html;
+      pdfModal.classList.remove("hidden");
+    }
+
+    async function downloadPdfFromModal() {
+      if (typeof html2canvas === "undefined" || !window.jspdf || !window.jspdf.jsPDF) {
+        showToast("مكتبة PDF لم تتحمل — استخدم زر طباعة واختر Save as PDF");
+        return;
+      }
+
+      modalDownloadPdfBtn.disabled = true;
+      const oldText = modalDownloadPdfBtn.textContent;
+      modalDownloadPdfBtn.textContent = "جاري تجهيز PDF...";
+
+      try {
+        const canvas = await html2canvas(reportPaperEl, {
+          scale: 2,
+          backgroundColor: "#ffffff",
+          useCORS: true
+        });
+
+        const imgData = canvas.toDataURL("image/png");
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF("p", "mm", "a4");
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        const margin = 8;
+        const usableW = pageW - margin * 2;
+        const imgH = (canvas.height * usableW) / canvas.width;
+
+        let heightLeft = imgH;
+        let position = margin;
+
+        pdf.addImage(imgData, "PNG", margin, position, usableW, imgH);
+        heightLeft -= pageH - margin * 2;
+
+        while (heightLeft > 0) {
+          position = heightLeft - imgH + margin;
+          pdf.addPage();
+          pdf.addImage(imgData, "PNG", margin, position, usableW, imgH);
+          heightLeft -= pageH - margin * 2;
+        }
+
+        const safeName = (state.projectName.trim() || "report").replace(/[^\w\u0600-\u06FF-]+/g, "_");
+        pdf.save(`hasr_${safeName}_${state.reportDate || "report"}.pdf`);
+        showToast("تم تحميل ملف PDF بنجاح");
+      } catch (err) {
+        showToast("حدث خطأ أثناء إنشاء PDF — جرّب زر طباعة");
+      } finally {
+        modalDownloadPdfBtn.disabled = false;
+        modalDownloadPdfBtn.textContent = oldText;
+      }
+    }
+
+    /* ========= Event Wiring ========= */
+    saveProjectBtn.addEventListener("click", saveCurrentProject);
+    newProjectBtn.addEventListener("click", startNewProject);
+
+    projectsListEl.addEventListener("click", (e) => {
+      const loadBtn = e.target.closest("[data-load-proj]");
+      if (loadBtn) {
+        loadProjectById(Number(loadBtn.dataset.loadProj));
+        return;
+      }
+      const delBtn = e.target.closest("[data-del-proj]");
+      if (delBtn) {
+        handleDeleteProject(Number(delBtn.dataset.delProj));
+      }
+    });
+
+    modeVolumeBtn.addEventListener("click", () => {
+      state.mode = "m3";
+      if (state.priceUnit === "m2") {
+        state.priceUnit = state.material === "أسفلت" ? "ton" : "m3";
+      }
+      saveDraft();
+      syncControlsFromState();
+      renderSheetRows();
+      updateSheetCalculations();
+    });
+
+    modeAreaBtn.addEventListener("click", () => {
+      state.mode = "m2";
+      state.priceUnit = "m2";
+      saveDraft();
+      syncControlsFromState();
+      renderSheetRows();
+      updateSheetCalculations();
+    });
+
+    projectNameEl.addEventListener("input", () => {
+      state.projectName = projectNameEl.value;
+      saveDraft();
+    });
+    reportDateEl.addEventListener("change", () => {
+      state.reportDate = reportDateEl.value;
+      saveDraft();
+    });
+    materialEl.addEventListener("change", () => {
+      state.material = materialEl.value;
+      state.density = DEFAULT_DENSITIES[state.material] ?? 1.80;
+      if (state.mode === "m3") {
+        state.priceUnit = state.material === "أسفلت" ? "ton" : "m3";
+      }
+      customMatInputWrap.classList.toggle("hidden", state.material !== "مخصص");
+      syncControlsFromState();
+      saveDraft();
+      updateSheetCalculations();
+    });
+
+    customMaterialEl.addEventListener("input", () => {
+      tonnagePanelTitle.textContent =
+        state.material === "أسفلت"
+          ? "حساب طن الأسفلت (تلقائي)"
+          : `حساب الوزن بالطن (${getActiveMaterialName()})`;
+    });
+
+    densityInputEl.addEventListener("input", () => {
+      state.density = densityInputEl.value;
+      saveDraft();
+      updateSheetCalculations();
+    });
+
+    unitPriceInputEl.addEventListener("input", () => {
+      state.unitPrice = unitPriceInputEl.value;
+      saveDraft();
+      updateSheetCalculations();
+    });
+
+    priceUnitSelectEl.addEventListener("change", () => {
+      state.priceUnit = priceUnitSelectEl.value;
+      saveDraft();
+      updateSheetCalculations();
+    });
+    customMaterialEl.addEventListener("input", () => {
+      state.customMaterial = customMaterialEl.value;
+      saveDraft();
+    });
+    noteEl.addEventListener("input", () => {
+      state.note = noteEl.value;
+      saveDraft();
+    });
+    thicknessUnitEl.addEventListener("change", () => {
+      state.thicknessUnit = thicknessUnitEl.value;
+      thUnitLabel.textContent = state.thicknessUnit === "cm" ? "سم" : "م";
+      saveDraft();
+      updateSheetCalculations();
+    });
+
+    addRowBtn.addEventListener("click", () => addRow("width"));
+    clearSheetBtn.addEventListener("click", () => {
+      state.rows = createInitialRows();
+      saveDraft();
+      renderSheetRows();
+      updateSheetCalculations();
+      showToast("تم تفريغ الشيت");
+    });
+
+    sheetBody.addEventListener("input", (e) => {
+      const input = e.target.closest(".cell-input");
+      if (!input) return;
+      const idx = Number(input.dataset.idx);
+      const field = input.dataset.field;
+      if (state.rows[idx]) {
+        state.rows[idx][field] = input.value;
+        saveDraft();
+        updateSheetCalculations();
+      }
+    });
+
+    sheetBody.addEventListener("paste", (e) => {
+      const input = e.target.closest(".cell-input");
+      if (!input) return;
+      const pasted = (e.clipboardData || window.clipboardData).getData("text");
+      if (!pasted || (!pasted.includes("\n") && !pasted.includes("\t"))) return;
+
+      e.preventDefault();
+      const startIdx = Number(input.dataset.idx);
+      const startField = input.dataset.field;
+      const fieldOrder = state.mode === "m3" ? ["length", "width", "thickness"] : ["length", "width"];
+      const startCol = fieldOrder.indexOf(startField);
+      if (startCol === -1) return;
+
+      const lines = pasted
+        .replace(/\r/g, "")
+        .split("\n")
+        .filter((line) => line.trim() !== "");
+
+      lines.forEach((line, rOff) => {
+        const targetIdx = startIdx + rOff;
+        while (state.rows.length <= targetIdx) {
+          state.rows.push({ id: Date.now() + Math.random(), length: "", width: "", thickness: "" });
+        }
+        const cells = line.split("\t");
+        cells.forEach((val, cOff) => {
+          const colField = fieldOrder[startCol + cOff];
+          if (!colField) return;
+          const cleaned = val.trim().replace(/,/g, "");
+          if (cleaned === "" || !Number.isNaN(Number(cleaned))) {
+            state.rows[targetIdx][colField] = cleaned;
+          }
+        });
+      });
+
+      saveDraft();
+      renderSheetRows();
+      updateSheetCalculations();
+      showToast(`تم لصق ${lines.length} صفوف من Excel`);
+    });
+
+    sheetBody.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      const input = e.target.closest(".cell-input");
+      if (!input) return;
+      e.preventDefault();
+      const idx = Number(input.dataset.idx);
+      const field = input.dataset.field;
+      if (idx === state.rows.length - 1) addRow(null);
+      const next = sheetBody.querySelector(`input[data-idx="${idx + 1}"][data-field="${field}"]`);
+      if (next) next.focus();
+    });
+
+    sheetBody.addEventListener("click", (e) => {
+      const btn = e.target.closest(".btn-row-del");
+      if (!btn) return;
+      const idx = Number(btn.dataset.delIdx);
+      if (state.rows.length <= 1) {
+        state.rows[0] = { id: Date.now(), length: "", width: "", thickness: "" };
+      } else {
+        state.rows.splice(idx, 1);
+      }
+      saveDraft();
+      renderSheetRows();
+      updateSheetCalculations();
+    });
+
+    addToBoqBtn.addEventListener("click", addSheetToBoq);
+    copyTsvBtn.addEventListener("click", copySheetAsTsv);
+    exportSheetExcelBtn.addEventListener("click", exportCurrentSheetExcel);
+    exportBoqExcelBtn.addEventListener("click", exportBoqExcel);
+    topExcelBtn.addEventListener("click", () => {
+      if (computeSheetData().grandTotal > 0) exportCurrentSheetExcel();
+      else exportBoqExcel();
+    });
+
+    exportSheetPdfBtn.addEventListener("click", () => openPdfModal("auto"));
+    exportBoqPdfBtn.addEventListener("click", () => openPdfModal("boq"));
+    topPdfBtn.addEventListener("click", () => openPdfModal("auto"));
+    clearAllBtn.addEventListener("click", handleClearAll);
+
+    tableContainer.addEventListener("click", (e) => {
+      const btn = e.target.closest(".btn-del");
+      if (!btn) return;
+      deleteBoqItem(Number(btn.dataset.id));
+    });
+
+    // Modals
+    closePdfModalBtn.addEventListener("click", () => pdfModal.classList.add("hidden"));
+    pdfModal.addEventListener("click", (e) => {
+      if (e.target === pdfModal) pdfModal.classList.add("hidden");
+    });
+    modalDownloadPdfBtn.addEventListener("click", downloadPdfFromModal);
+    modalPrintBtn.addEventListener("click", () => {
+      try {
+        window.print();
+      } catch (e) {
+        showToast("اضغط زر «تحميل ملف PDF» لتحميل التقرير مباشرة");
+      }
+    });
+
+    openInstallBtn.addEventListener("click", () => installModal.classList.remove("hidden"));
+    closeInstallModalBtn.addEventListener("click", () => installModal.classList.add("hidden"));
+    closeInstallModalBtn2.addEventListener("click", () => installModal.classList.add("hidden"));
+    installModal.addEventListener("click", (e) => {
+      if (e.target === installModal) installModal.classList.add("hidden");
+    });
+
+    // Init
+    syncControlsFromState();
+    renderSheetRows();
+    updateSheetCalculations();
+    renderBoqTable();
+    renderProjects();
+  </script>
+</body>
+</html>
