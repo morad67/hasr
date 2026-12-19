@@ -7,18 +7,15 @@
 
   <!-- iPhone (iOS Safari) & Android (Chrome) Mobile Web App Support -->
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
   <meta name="theme-color" content="#0f172a" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حصر كميات" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230f172a'/%3E%3Crect x='14' y='14' width='152' height='152' rx='28' fill='%231e3a8a'/%3E%3Ctext x='90' y='108' font-family='Arial' font-size='64' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3Em%C2%B3%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
 
-  <!-- Excel (.xlsx) & PDF (html2canvas + jsPDF) Libraries -->
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- External libs (xlsx, html2canvas, jsPDF) are lazy-loaded on demand for instant startup -->
 
   <style>
     :root {
@@ -63,7 +60,7 @@
     }
 
     .app {
-      max-width: 1020px;
+      max-width: 1060px;
       margin: 0 auto;
     }
 
@@ -219,7 +216,7 @@
     }
 
     .btn-soft-primary {
-      background: var(--primary-soft);
+      background: var(--primary-soft, #eff6ff);
       color: var(--primary);
       border-color: #bfdbfe;
     }
@@ -234,6 +231,15 @@
     }
     .btn-danger-soft:hover {
       background: #fee2e2;
+    }
+
+    .btn-amber-soft {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: #fcd34d;
+    }
+    .btn-amber-soft:hover {
+      background: #fef08a;
     }
 
     .btn-topbar {
@@ -262,7 +268,7 @@
 
     .project-active-label {
       font-size: 0.88rem;
-      color: var(--muted);
+      color: #475569;
     }
 
     .project-active-label strong {
@@ -288,7 +294,7 @@
 
     .proj-card.active-proj {
       border-color: var(--primary);
-      background: var(--primary-soft);
+      background: var(--primary-soft, #eff6ff);
     }
 
     .proj-name {
@@ -299,7 +305,7 @@
 
     .proj-meta {
       font-size: 0.8rem;
-      color: var(--muted);
+      color: #475569;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -336,7 +342,7 @@
       padding: 10px 14px;
       border: none;
       background: transparent;
-      color: var(--muted);
+      color: #475569;
       border-radius: 8px;
       font-size: 0.94rem;
       font-weight: 700;
@@ -358,7 +364,7 @@
       margin-bottom: 12px;
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 820px) {
       .meta-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -366,6 +372,19 @@
 
     @media (max-width: 480px) {
       .meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .meta-sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .meta-sub-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -425,7 +444,7 @@
       align-items: center;
       gap: 6px;
       font-size: 0.82rem;
-      color: var(--muted);
+      color: #475569;
       font-weight: 700;
     }
 
@@ -437,49 +456,95 @@
 
     .hint {
       font-size: 0.81rem;
-      color: var(--muted);
+      color: #475569;
       margin-bottom: 10px;
       background: var(--surface-alt);
-      border: 1px dashed var(--border);
+      border: 1px dashed #cbd5e1;
       padding: 8px 12px;
       border-radius: 9px;
     }
 
-    /* Excel Grid */
+    /* Multi-Sector Excel Grid */
     .excel-wrap {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      border: 1.5px solid var(--border);
+      border: 1.5px solid #cbd5e1;
       border-radius: 10px;
       background: #ffffff;
+    }
+
+    .mat-summary-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .mat-pill {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mat-pill strong {
+      color: var(--primary);
+    }
+
+    .mat-pill span.ton-txt {
+      color: var(--amber);
+    }
+
+    .sector-mat-select {
+      width: 100%;
+      min-width: 112px;
+      border: none;
+      border-radius: 0;
+      padding: 8px 6px;
+      font-size: 14px;
+      font-weight: 700;
+      background: transparent;
+      color: var(--navy);
+    }
+
+    .sector-mat-select:focus {
+      outline: none;
+      background: var(--primary-soft, #eff6ff);
+      box-shadow: inset 0 0 0 2px var(--primary);
     }
 
     .excel-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 600px;
+      min-width: 720px;
     }
 
     .excel-table th,
     .excel-table td {
       border: 1px solid var(--border-light);
       text-align: center;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .excel-table th {
       background: #f1f5f9;
       color: #334155;
       font-weight: 800;
-      padding: 10px 8px;
-      font-size: 0.84rem;
+      padding: 10px 6px;
+      font-size: 0.82rem;
     }
 
     .excel-table .idx-col {
       background: #f8fafc;
       color: #64748b;
       font-weight: 700;
-      width: 48px;
+      width: 44px;
       padding: 8px 4px;
     }
 
@@ -496,19 +561,51 @@
 
     .cell-input:focus {
       outline: none;
-      background: var(--primary-soft);
+      background: var(--primary-soft, #eff6ff);
       box-shadow: inset 0 0 0 2px var(--primary);
     }
 
-    .calc-cell {
-      padding: 8px 8px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
+    .width-cell-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 4px;
     }
 
-    .calc-avg {
+    .width-cell-wrap .cell-input {
+      flex: 1;
+      min-width: 66px;
+      padding: 8px 4px;
+    }
+
+    .btn-avg-inline {
       background: var(--amber-soft);
       color: var(--amber);
+      border: 1px solid #fcd34d;
+      border-radius: 7px;
+      padding: 5px 7px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-avg-inline:hover {
+      background: #fef08a;
+    }
+
+    .btn-avg-inline.has-avg {
+      background: #fef08a;
+      border-color: #eab308;
+      color: #713f12;
+    }
+
+    .calc-cell {
+      padding: 8px 6px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
 
     .calc-qty {
@@ -645,7 +742,7 @@
 
     .summary-formula {
       font-size: 0.83rem;
-      color: var(--muted);
+      color: #475569;
       margin-top: 2px;
     }
 
@@ -683,7 +780,7 @@
       }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 480px) {
       .kpi-grid {
         grid-template-columns: 1fr;
       }
@@ -699,7 +796,7 @@
 
     .kpi-card .k-label {
       font-size: 0.8rem;
-      color: var(--muted);
+      color: #475569;
       font-weight: 700;
     }
 
@@ -724,7 +821,7 @@
     table.boq-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .boq-table th,
@@ -744,7 +841,7 @@
     }
 
     .boq-table tfoot td {
-      background: var(--primary-soft);
+      background: var(--primary-soft, #eff6ff);
       color: #1e3a8a;
       font-weight: 800;
       border-top: 2px solid #93c5fd;
@@ -754,7 +851,7 @@
       display: inline-block;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
     }
 
@@ -785,13 +882,13 @@
     .empty-state {
       text-align: center;
       padding: 22px 12px;
-      color: var(--muted);
+      color: #475569;
       font-size: 0.9rem;
     }
 
     footer {
       text-align: center;
-      color: var(--muted);
+      color: #475569;
       font-size: 0.85rem;
       font-weight: 700;
       padding: 8px 0 12px;
@@ -813,7 +910,7 @@
       background: #ffffff;
       border-radius: 16px;
       width: 100%;
-      max-width: 820px;
+      max-width: 860px;
       max-height: 92vh;
       display: flex;
       flex-direction: column;
@@ -835,7 +932,7 @@
     }
 
     .modal-header h3 {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       color: var(--navy);
     }
 
@@ -855,16 +952,84 @@
       background: #ffffff;
     }
 
-    /* A4 Report Paper (rendered both in modal & by html2canvas -> jsPDF) */
+    /* Width Avg Modal Controls */
+    .avg-count-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .avg-count-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .avg-count-controls input {
+      width: 72px;
+      text-align: center;
+      padding: 6px;
+      font-weight: 800;
+    }
+
+    .avg-readings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .avg-live-box {
+      background: var(--amber-soft);
+      border: 1.5px solid #fcd34d;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      color: var(--amber);
+    }
+
+    .avg-live-box strong {
+      font-size: 1.35rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* A4 Report Paper */
+    .report-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
     .report-paper {
       background: #ffffff;
       color: #0f172a;
-      padding: 26px 28px;
+      padding: 24px 26px;
       border-radius: 8px;
       border: 1px solid #cbd5e1;
       direction: rtl;
       text-align: right;
       width: 100%;
+      min-width: 720px;
+      overflow: visible;
+    }
+
+    .report-table {
+      table-layout: auto;
+      word-break: normal;
+    }
+
+    .report-table th,
+    .report-table td {
+      white-space: normal;
+      line-height: 1.4;
     }
 
     .report-head {
@@ -883,8 +1048,8 @@
       margin-bottom: 2px;
     }
 
-    .report-head .eng-line {
-      font-size: 0.92rem;
+    .report-head .author-line {
+      font-size: 0.94rem;
       color: #1e3a8a;
       font-weight: 800;
     }
@@ -897,12 +1062,12 @@
       border: 1px solid #cbd5e1;
       padding: 10px 12px;
       border-radius: 6px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       margin-bottom: 14px;
     }
 
     .report-sec-title {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
       margin: 14px 0 8px;
       color: #0f172a;
@@ -911,14 +1076,14 @@
     .report-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       margin-bottom: 12px;
     }
 
     .report-table th,
     .report-table td {
       border: 1px solid #94a3b8;
-      padding: 7px 8px;
+      padding: 6px 7px;
       text-align: center;
     }
 
@@ -1019,6 +1184,86 @@
         padding: 0 !important;
       }
     }
+
+    /* Pro Engineering Modules (v12) */
+    .pro-toggle-btn {
+      min-height: 34px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      background: var(--primary-soft, #eff6ff);
+      color: var(--navy, #0f172a);
+      border: 1px solid rgba(15, 76, 129, 0.2);
+      cursor: pointer;
+      font-weight: 700;
+      font-family: inherit;
+    }
+    .pro-toggle-btn:hover { background: #dbeafe; }
+    .pro-body { margin-top: 12px; }
+    .ipc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .ipc-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .ipc-kpi {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .ipc-kpi .k-label { font-size: 0.74rem; color: #475569; font-weight: 600; }
+    .ipc-kpi .k-val { font-size: 1.05rem; font-weight: 800; color: var(--navy, #0f172a); margin-top: 2px; }
+    .ipc-kpi.highlight { background: #ecfdf5; border-color: #a7f3d0; }
+    .ipc-kpi.highlight .k-val { color: #047857; }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 4px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0f4c81, #0ea5e9);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #475569;
+      font-weight: 700;
+    }
+    .station-hint {
+      font-size: 0.76rem;
+      color: #0369a1;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+    }
+    .badge-pro {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 76, 129, 0.12);
+      color: var(--navy, #0f172a);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .layer-table input.cell-input { min-width: 72px; }
   </style>
 </head>
 <body>
@@ -1030,12 +1275,11 @@
           <h1>حصر كميات</h1>
           <div class="brand-sub">
             <span class="eng-pill">مهندس محمود مراد</span>
-            <span>حساب الرمل والسن والأسفلت بالمكعب والمسطح</span>
+            <span>حساب الرمل والسن والأسفلت بالقطاعات والمتوسطات</span>
           </div>
         </div>
       </div>
       <div class="topbar-actions">
-        <button type="button" id="openInstallBtn" class="btn btn-topbar">تثبيت على الموبايل</button>
         <button type="button" id="topPdfBtn" class="btn btn-topbar">تقرير PDF</button>
         <button type="button" id="topExcelBtn" class="btn btn-topbar">Excel</button>
       </div>
@@ -1051,6 +1295,9 @@
           </div>
         </div>
         <div class="toolbar-group">
+          <button type="button" id="backupProjectsBtn" class="btn btn-ghost" title="تحميل نسخة احتياطية لكل المشاريع">نسخ احتياطي</button>
+          <button type="button" id="restoreProjectsBtn" class="btn btn-ghost" title="استرجاع مشاريع من ملف نسخة احتياطية">استرجاع</button>
+          <input type="file" id="restoreFileInput" accept=".json,application/json" class="hidden" />
           <button type="button" id="newProjectBtn" class="btn btn-ghost">مشروع جديد</button>
           <button type="button" id="saveProjectBtn" class="btn btn-primary">حفظ المشروع</button>
         </div>
@@ -1058,7 +1305,7 @@
       <div id="projectsList" class="projects-list"></div>
     </section>
 
-    <!-- Main Calculator Sheet Card -->
+    <!-- Main Multi-Sector Calculator Card -->
     <section class="card">
       <div class="mode-switch">
         <button type="button" id="modeVolume" class="mode-btn active">حصر بالمكعب (م³)</button>
@@ -1088,19 +1335,36 @@
           </select>
         </div>
         <div class="field">
-          <label for="note">وصف القطاع / ملاحظة</label>
-          <input type="text" id="note" placeholder="مثال: قطاع 1 — محطة 0 إلى 100" />
+          <label for="note">وصف / ملاحظة عامة</label>
+          <input type="text" id="note" placeholder="اختياري — مثال: طبقة الأساس" />
         </div>
       </div>
 
+      <div class="meta-sub-grid" style="grid-template-columns: 1fr;">
+        <div class="field">
+          <label for="reportAuthor">النص / الاسم في التقرير (اختياري)</label>
+          <input type="text" id="reportAuthor" placeholder="اكتب أي نص أو اسم يظهر في التقرير" />
+        </div>
+        <div class="field">
+          <label for="sectorsText">القطاعات (اكتبها براحتك — تظهر في التقرير)</label>
+          <input type="text" id="sectorsText" placeholder="مثال: من 0 إلى 50 سن — من 50 إلى 100 رمل" />
+        </div>
+      </div>
       <div class="field hidden" id="customMatInputWrap" style="margin-bottom: 12px;">
         <label for="customMaterial">اكتب اسم البند المخصص</label>
         <input type="text" id="customMaterial" placeholder="مثال: مباني طوب أو لياسة" />
       </div>
 
       <div class="toolbar">
-        <div class="card-title" style="font-size: 0.96rem;">شيت القراءات (الطول — العرض — متوسط العرض — السُمك)</div>
+        <div class="card-title" style="font-size: 0.96rem;">جدول القطاعات (من — إلى — الطول — العرض — السُمك)</div>
         <div class="toolbar-group">
+          <div class="unit-pill" id="calcMethodWrap">
+            <span>الحساب:</span>
+            <select id="calcMethod" aria-label="طريقة الحساب">
+              <option value="standard">ضرب مباشر (L×W×T)</option>
+              <option value="avg_end">متوسط القطاعين (A₁+A₂)/2</option>
+            </select>
+          </div>
           <div class="unit-pill" id="thicknessUnitWrap">
             <span>وحدة السُمك:</span>
             <select id="thicknessUnit" aria-label="وحدة السُمك">
@@ -1108,14 +1372,16 @@
               <option value="m">متر</option>
             </select>
           </div>
+          <button type="button" id="importExcelBtn" class="btn btn-ghost" title="استيراد جدول القطاعات من ملف Excel أو CSV">استيراد Excel</button>
+          <input type="file" id="importExcelFileInput" accept=".xlsx,.xls,.csv" class="hidden" />
           <button type="button" id="copyTsvBtn" class="btn btn-ghost">نسخ للإكسيل</button>
           <button type="button" id="clearSheetBtn" class="btn btn-danger-soft">تفريغ</button>
-          <button type="button" id="addRowBtn" class="btn btn-soft-primary">+ إضافة صف</button>
+          <button type="button" id="addSectorBtn" class="btn btn-soft-primary">+ إضافة قطاع</button>
         </div>
       </div>
 
-      <div class="hint">
-        اكتب الطول (م) والسُمك في أول صف، ولو ثابتين سيب باقي الصفوف فاضية وهيتحسبوا تلقائيًا. يدعم <strong>اللصق (Paste)</strong> من Excel وزر <strong>Enter</strong> للتنقل بين الصفوف.
+      <div class="hint" id="tableHint">
+        اكتب <strong>من</strong> و<strong>إلى</strong> بالأرقام العادية أو بنظام المحطات مثل <code>0+850</code> إلى <code>1+200</code> وهيحسب <strong>الطول (م)</strong> تلقائيًا — أو ارفع شيت المسّاح من زر <strong>استيراد Excel</strong>.
       </div>
 
       <div class="excel-wrap">
@@ -1123,21 +1389,22 @@
           <thead>
             <tr>
               <th>م</th>
+              <th>من قطاع</th>
+              <th>إلى قطاع</th>
               <th>الطول (م)</th>
-              <th>العرض (م)</th>
-              <th>متوسط العرض (م)</th>
+              <th id="thCol4">العرض (م)</th>
               <th id="thThickness">السُمك (<span id="thUnitLabel">سم</span>)</th>
               <th id="thQty">المكعب (م³)</th>
-              <th style="width: 48px;">حذف</th>
+              <th style="width: 44px;">حذف</th>
             </tr>
           </thead>
           <tbody id="sheetBody"></tbody>
           <tfoot>
             <tr>
               <td>الإجمالي</td>
+              <td colspan="2" id="sectorCountCell">0 قطاعات</td>
               <td id="sumLengthCell">0.00 م</td>
-              <td id="countWidthCell">0 قراءات</td>
-              <td id="avgWidthFooterCell">0.00 م</td>
+              <td id="avgWidthFooterCell">—</td>
               <td id="avgThickFooterCell">—</td>
               <td id="sheetTotalCell" class="total-final">0.00 م³</td>
               <td>—</td>
@@ -1148,66 +1415,225 @@
 
       <div class="summary-strip">
         <div>
-          <div class="summary-label">إجمالي الشيت الحالي (أوتوماتيك)</div>
-          <div class="summary-formula" id="formulaText">أدخل القراءات داخل الشيت لبدء الحساب</div>
+          <div class="summary-label">إجمالي القطاعات الحالية (أوتوماتيك)</div>
+          <div class="summary-formula" id="formulaText">أدخل بيانات القطاعات لبدء الحساب</div>
         </div>
         <div class="summary-val" id="liveResult">0.00 م³</div>
+        <div id="matSummaryBar" class="mat-summary-wrap" style="width:100%;"></div>
       </div>
 
       <div class="extra-panels">
-        <!-- Asphalt / Material Tonnage Box -->
+        <!-- Asphalt / Material Tonnage + Waste & Compaction Box -->
         <div class="mini-panel asphalt-panel" id="tonnagePanel">
           <div class="mini-panel-head">
-            <span class="mini-panel-title" id="tonnagePanelTitle">حساب الوزن بالطن (أسفلت / خامات)</span>
+            <span class="mini-panel-title" id="tonnagePanelTitle">الطن والهالك / الدمك</span>
             <span class="mini-panel-badge">طن/م³</span>
           </div>
           <div class="mini-row">
             <div class="field">
               <label for="densityInput">الكثافة (طن/م³)</label>
-              <input type="number" inputmode="decimal" id="densityInput" min="0" step="0.01" value="2.35" />
+              <input type="number" inputmode="decimal" id="densityInput" min="0" step="0.01" value="1.60" />
             </div>
             <div class="field">
-              <label>الوزن الناتج</label>
-              <input type="text" id="tonsReadout" readonly value="0.00 طن" style="background:#ffffff;font-weight:800;color:#92400e;text-align:center;" />
+              <label for="wastePctInput">هالك / دمك % (اختياري)</label>
+              <input type="number" inputmode="decimal" id="wastePctInput" min="0" max="100" step="0.5" value="0" placeholder="0" />
             </div>
           </div>
           <div class="mini-result">
-            <span style="color:#78350f;">معادلة الطن</span>
-            <span id="tonFormulaText" style="font-size:0.8rem;color:#78350f;">الحجم (م³) × الكثافة</span>
+            <span style="color:#78350f;">الوزن الناتج (<span id="tonFormulaText">الصافي</span>)</span>
+            <strong id="tonsReadout" style="color:#92400e;">0.00 طن</strong>
+          </div>
+          <div class="mini-result" id="grossVolRow" style="border-top-style:solid;border-top-color:rgba(146,64,14,0.14);padding-top:6px;margin-top:6px;">
+            <span style="color:#78350f;font-size:0.82rem;">كمية الطلب الفعلي (+الهالك)</span>
+            <strong id="grossVolReadout" style="color:#b45309;font-size:0.95rem;">0.00 م³</strong>
           </div>
         </div>
 
-        <!-- Optional Pricing Box -->
+        <!-- Optional Pricing + VAT Box -->
         <div class="mini-panel pricing-panel">
           <div class="mini-panel-head">
-            <span class="mini-panel-title">خانة التسعير (اختياري)</span>
+            <span class="mini-panel-title">خانة التسعير والضريبة (اختياري)</span>
             <span class="mini-panel-badge">ج.م</span>
           </div>
-          <div class="mini-row">
+          <div class="mini-row" style="grid-template-columns: 1.2fr 0.8fr 0.8fr;">
             <div class="field">
-              <label for="unitPriceInput">سعر الوحدة (ج.م)</label>
-              <input type="number" inputmode="decimal" id="unitPriceInput" min="0" step="any" placeholder="سيبها فاضية لو بدون سعر" />
+              <label for="unitPriceInput">سعر الوحدة</label>
+              <input type="number" inputmode="decimal" id="unitPriceInput" min="0" step="any" placeholder="0" />
             </div>
             <div class="field">
-              <label for="priceUnitSelect">التسعير لكل</label>
+              <label for="priceUnitSelect">لكل</label>
               <select id="priceUnitSelect">
-                <option value="ton">طن</option>
                 <option value="m3">م³</option>
+                <option value="ton">طن</option>
                 <option value="m2">م²</option>
               </select>
             </div>
+            <div class="field">
+              <label for="vatPctInput">ضريبة %</label>
+              <input type="number" inputmode="decimal" id="vatPctInput" min="0" max="100" step="0.5" value="0" placeholder="14" />
+            </div>
           </div>
           <div class="mini-result">
+            <span style="color:#166534;">الصافي + الضريبة</span>
+            <span id="vatBreakdownText" style="font-size:0.8rem;color:#166534;">0.00 ج.م</span>
+          </div>
+          <div class="mini-result" style="border-top-style:solid;border-top-color:rgba(21,128,61,0.16);padding-top:6px;margin-top:6px;">
             <span style="color:#166534;">التكلفة الإجمالية للشيت</span>
             <strong id="liveCostResult" style="color:#15803d;">0.00 ج.م</strong>
           </div>
         </div>
       </div>
 
+      <!-- Truck Trips Calculator Panel -->
+      <div class="mini-panel" id="trucksPanel" style="margin-top:12px;background:#eff6ff;border-color:#bfdbfe;">
+        <div class="mini-panel-head">
+          <span class="mini-panel-title" style="color:#1e3a8a;">حاسبة عدد القلابات / النقلات (اختياري)</span>
+          <span class="mini-panel-badge" style="background:rgba(37,99,235,0.12);color:#1d4ed8;">م³ / طن</span>
+        </div>
+        <div class="mini-row" style="grid-template-columns: 1fr 0.7fr 1fr;">
+          <div class="field">
+            <label for="truckCapInput">حمولة القلاب الواحد</label>
+            <input type="number" inputmode="decimal" id="truckCapInput" min="0" step="0.5" placeholder="مثال: 20" />
+          </div>
+          <div class="field">
+            <label for="truckUnitSelect">الوحدة</label>
+            <select id="truckUnitSelect">
+              <option value="m3">م³</option>
+              <option value="ton">طن</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>عدد النقلات المطلوبة</label>
+            <input type="text" id="trucksReadout" readonly value="—" style="background:#ffffff;font-weight:800;color:#1d4ed8;text-align:center;" />
+          </div>
+        </div>
+      </div>
+
       <div class="action-bar">
-        <button type="button" id="addToBoqBtn" class="btn btn-primary">+ إضافة النتيجة إلى جدول الحصر المجمع</button>
+        <button type="button" id="addToBoqBtn" class="btn btn-primary">+ إضافة القطاعات إلى جدول الحصر المجمع</button>
         <button type="button" id="exportSheetExcelBtn" class="btn btn-excel">تصدير Excel (.xlsx)</button>
         <button type="button" id="exportSheetPdfBtn" class="btn btn-pdf">تقرير PDF</button>
+      </div>
+    </section>
+
+    <!-- Multi-Layer Road Takeoff Card -->
+    <section class="card" id="layersCard">
+      <div class="card-title-row">
+        <h2 class="card-title">حصر الطبقات المتعددة لنفس القطاعات <span class="badge-pro">طرق</span></h2>
+        <button type="button" id="toggleLayersBtn" class="pro-toggle-btn">إظهار / إخفاء</button>
+      </div>
+      <div id="layersBody" class="pro-body hidden">
+        <div class="station-hint">
+          يأخذ <strong>إجمالي المسطح (الطول × العرض)</strong> من الجدول أعلاه تلقائيًا (أو اكتب مسطح مخصص) ويحسبلك كل طبقة: <strong>م³ + بالهالك + طن + قلابات + تكلفة</strong> في جدول واحد.
+        </div>
+        <div class="ipc-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="field">
+            <label for="layersAreaInput">إجمالي المسطح المستخدم (م²)</label>
+            <input type="number" inputmode="decimal" id="layersAreaInput" min="0" step="any" placeholder="تلقائي من القطاعات" />
+          </div>
+          <div class="field">
+            <label>المسطح الفعلي المحسوب</label>
+            <input type="text" id="layersEffectiveAreaReadout" readonly value="0.00 م²" style="background:#f8fafc;font-weight:800;color:#0f4c81;text-align:center;" />
+          </div>
+        </div>
+        <div class="excel-wrap">
+          <table class="excel-table layer-table">
+            <thead>
+              <tr>
+                <th>الطبقة / البند</th>
+                <th>السُمك (سم)</th>
+                <th>الكثافة (طن/م³)</th>
+                <th>السعر / م³</th>
+                <th>المكعب (م³)</th>
+                <th>الوزن (طن)</th>
+                <th>القلابات</th>
+                <th>التكلفة</th>
+                <th style="width:44px;">حذف</th>
+              </tr>
+            </thead>
+            <tbody id="layersTableBody"></tbody>
+            <tfoot>
+              <tr>
+                <td>الإجمالي</td>
+                <td id="layersSumThickCell">0 سم</td>
+                <td>—</td>
+                <td>—</td>
+                <td id="layersSumM3Cell" class="total-final">0.00 م³</td>
+                <td id="layersSumTonCell" style="color:#92400e;font-weight:800;">0.00 طن</td>
+                <td id="layersSumTripsCell" style="color:#1d4ed8;font-weight:800;">—</td>
+                <td id="layersSumCostCell" style="color:#15803d;font-weight:800;">0.00 ج.م</td>
+                <td>—</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <div class="action-bar" style="margin-top:12px;">
+          <button type="button" id="addLayerRowBtn" class="btn btn-soft-primary">+ إضافة طبقة</button>
+          <button type="button" id="exportLayersExcelBtn" class="btn btn-excel">تصدير الطبقات Excel</button>
+          <button type="button" id="exportLayersPdfBtn" class="btn btn-pdf">تقرير PDF للطبقات</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Running IPC / Statement Card -->
+    <section class="card" id="ipcCard">
+      <div class="card-title-row">
+        <h2 class="card-title">مستخلص أعمال جاري (IPC) <span class="badge-pro">مكتب فني</span></h2>
+        <button type="button" id="toggleIpcBtn" class="pro-toggle-btn">إظهار / إخفاء</button>
+      </div>
+      <div id="ipcBody" class="pro-body hidden">
+        <div class="ipc-grid">
+          <div class="field">
+            <label for="ipcContractQty">الكمية التعاقدية / الإجمالية</label>
+            <input type="number" inputmode="decimal" id="ipcContractQty" min="0" step="any" placeholder="تلقائي من الحصر" />
+          </div>
+          <div class="field">
+            <label for="ipcPrevQty">المنفذ سابقًا</label>
+            <input type="number" inputmode="decimal" id="ipcPrevQty" min="0" step="any" placeholder="0" />
+          </div>
+          <div class="field">
+            <label for="ipcCurrQty">المنفذ حاليًا</label>
+            <input type="number" inputmode="decimal" id="ipcCurrQty" min="0" step="any" placeholder="0" />
+          </div>
+          <div class="field">
+            <label for="ipcUnitPrice">سعر الوحدة (ج.م)</label>
+            <input type="number" inputmode="decimal" id="ipcUnitPrice" min="0" step="any" placeholder="0" />
+          </div>
+          <div class="field">
+            <label for="ipcVatPct">ضريبة ق.م (%)</label>
+            <input type="number" inputmode="decimal" id="ipcVatPct" min="0" max="100" step="0.5" placeholder="14" />
+          </div>
+        </div>
+        <div class="progress-meta">
+          <span>نسبة الإنجاز الكلية</span>
+          <span id="ipcProgressPctText">0.0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="ipcProgressFill" style="width:0%;"></div>
+        </div>
+        <div class="ipc-kpi-row">
+          <div class="ipc-kpi">
+            <div class="k-label">التراكمي المنفذ (سابق + حالي)</div>
+            <div class="k-val" id="ipcCumQtyVal">0.00</div>
+          </div>
+          <div class="ipc-kpi">
+            <div class="k-label">المتبقي من العقد</div>
+            <div class="k-val" id="ipcRemQtyVal">0.00</div>
+          </div>
+          <div class="ipc-kpi">
+            <div class="k-label">قيمة المستخلص الحالي (صافي)</div>
+            <div class="k-val" id="ipcCurrNetVal">0.00 ج.م</div>
+          </div>
+          <div class="ipc-kpi highlight">
+            <div class="k-label">الإجمالي شامل الضريبة</div>
+            <div class="k-val" id="ipcCurrTotalVal">0.00 ج.م</div>
+          </div>
+        </div>
+        <div class="action-bar" style="margin-top:10px;">
+          <button type="button" id="syncIpcFromTakeoffBtn" class="btn btn-ghost">سحب الكمية الحالية كـ تعاقدية</button>
+          <button type="button" id="exportIpcExcelBtn" class="btn btn-excel">تصدير المستخلص Excel</button>
+          <button type="button" id="exportIpcPdfBtn" class="btn btn-pdf">تقرير PDF للمستخلص</button>
+        </div>
       </div>
     </section>
 
@@ -1242,7 +1668,7 @@
       </div>
 
       <div class="table-wrap" id="tableContainer">
-        <div class="empty-state">لا توجد بنود مضافة بعد — احسب في الشيت بالأعلى ثم اضغط "إضافة النتيجة".</div>
+        <div class="empty-state">لا توجد بنود مضافة بعد — احسب القطاعات بالأعلى ثم اضغط "إضافة القطاعات".</div>
       </div>
     </section>
 
@@ -1256,7 +1682,7 @@
         <h3>معاينة وتصدير تقرير PDF</h3>
         <button type="button" id="closePdfModalBtn" class="btn btn-ghost" style="min-height:34px;padding:6px 12px;">إغلاق</button>
       </div>
-      <div class="modal-body">
+      <div class="modal-body report-scroll">
         <div id="reportPaper" class="report-paper"></div>
       </div>
       <div class="modal-footer">
@@ -1266,35 +1692,11 @@
     </div>
   </div>
 
-  <!-- iPhone & Android Install Guide Modal -->
-  <div id="installModal" class="modal-backdrop hidden">
-    <div class="modal modal-sm">
-      <div class="modal-header">
-        <h3>تثبيت التطبيق على الموبايل</h3>
-        <button type="button" id="closeInstallModalBtn" class="btn btn-ghost" style="min-height:34px;padding:6px 12px;">إغلاق</button>
-      </div>
-      <div class="modal-body">
-        <div class="install-box">
-          <h4>على الآيفون (iPhone — Safari)</h4>
-          <p>افتح ملف التطبيق في متصفح <strong>Safari</strong>، ثم اضغط زر المشاركة (<strong>Share</strong>)، واختر <strong>Add to Home Screen</strong> (إضافة إلى الشاشة الرئيسية). هيظهر كأيقونة تطبيق باسم «حصر كميات».</p>
-        </div>
-        <div class="install-box">
-          <h4>على الأندرويد (Android — Chrome)</h4>
-          <p>افتح ملف التطبيق في متصفح <strong>Chrome</strong>، اضغط قائمة النقاط الثلاث (<strong>⋮</strong>)، واختر <strong>Add to Home screen</strong> أو <strong>تثبيت التطبيق</strong>.</p>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" id="closeInstallModalBtn2" class="btn btn-primary">تمام</button>
-      </div>
-    </div>
-  </div>
-
   <div id="toast" class="toast"></div>
 
   <script>
-    const ENGINEER_NAME = "مهندس محمود مراد";
-    const STORAGE_KEY_PROJECTS = "hasr_kamiyat_projects_v5";
-    const STORAGE_KEY_DRAFT = "hasr_kamiyat_draft_v5";
+    const STORAGE_KEY_PROJECTS = "hasr_kamiyat_projects_v6";
+    const STORAGE_KEY_DRAFT = "hasr_kamiyat_draft_v6";
     const DEFAULT_DENSITIES = {
       "أسفلت": 2.35,
       "رمل": 1.60,
@@ -1317,15 +1719,30 @@
       activeProjectId: null,
       mode: "m3",
       projectName: "",
+      reportAuthor: "", // Single optional free-text line for PDF/Excel
+      sectorsText: "",
       reportDate: new Date().toISOString().slice(0, 10),
       material: "رمل",
       customMaterial: "",
       note: "",
       thicknessUnit: "cm",
       density: 1.60,
+      wastePct: "0",
       unitPrice: "",
       priceUnit: "m3",
-      rows: createInitialRows(),
+      vatPct: "0",
+      truckCap: "",
+      truckUnit: "m3",
+      calcMethod: "standard",
+      layersCustomArea: "",
+      layers: [
+        { id: 1, name: "تربة إحلال", thicknessCm: "30", density: "1.80", price: "" },
+        { id: 2, name: "طبقة أساس (سن)", thicknessCm: "25", density: "1.55", price: "" },
+        { id: 3, name: "طبقة رابطة (أسفلت)", thicknessCm: "6", density: "2.35", price: "" },
+        { id: 4, name: "طبقة سطحية (أسفلت)", thicknessCm: "5", density: "2.35", price: "" }
+      ],
+      ipc: { contractQty: "", prevQty: "", currQty: "", unitPrice: "", vatPct: "14" },
+      sectors: createInitialSectors(),
       items: []
     };
 
@@ -1336,10 +1753,13 @@
     let confirmClearTimer = null;
     let pendingDeleteProjId = null;
     let deleteProjTimer = null;
-    let currentPdfScope = "auto";
 
-    // DOM Elements
+
+    // DOM References
     const activeProjectLabel = document.getElementById("activeProjectLabel");
+    const backupProjectsBtn = document.getElementById("backupProjectsBtn");
+    const restoreProjectsBtn = document.getElementById("restoreProjectsBtn");
+    const restoreFileInput = document.getElementById("restoreFileInput");
     const newProjectBtn = document.getElementById("newProjectBtn");
     const saveProjectBtn = document.getElementById("saveProjectBtn");
     const projectsListEl = document.getElementById("projectsList");
@@ -1348,6 +1768,8 @@
     const modeAreaBtn = document.getElementById("modeArea");
     const projectNameEl = document.getElementById("projectName");
     const reportDateEl = document.getElementById("reportDate");
+    const reportAuthorEl = document.getElementById("reportAuthor");
+    const sectorsTextEl = document.getElementById("sectorsText");
     const materialEl = document.getElementById("material");
     const customMatInputWrap = document.getElementById("customMatInputWrap");
     const customMaterialEl = document.getElementById("customMaterial");
@@ -1359,32 +1781,41 @@
     const thQty = document.getElementById("thQty");
 
     const sheetBody = document.getElementById("sheetBody");
-    const addRowBtn = document.getElementById("addRowBtn");
+    const addSectorBtn = document.getElementById("addSectorBtn");
     const clearSheetBtn = document.getElementById("clearSheetBtn");
     const copyTsvBtn = document.getElementById("copyTsvBtn");
 
+    const sectorCountCell = document.getElementById("sectorCountCell");
     const sumLengthCell = document.getElementById("sumLengthCell");
-    const countWidthCell = document.getElementById("countWidthCell");
     const avgWidthFooterCell = document.getElementById("avgWidthFooterCell");
     const avgThickFooterCell = document.getElementById("avgThickFooterCell");
     const sheetTotalCell = document.getElementById("sheetTotalCell");
 
     const liveResultEl = document.getElementById("liveResult");
     const formulaTextEl = document.getElementById("formulaText");
+    const matSummaryBar = document.getElementById("matSummaryBar");
+    const tonnagePanel = document.getElementById("tonnagePanel");
+    const tonnagePanelTitle = document.getElementById("tonnagePanelTitle");
+    const densityInputEl = document.getElementById("densityInput");
+    const wastePctInputEl = document.getElementById("wastePctInput");
+    const tonsReadoutEl = document.getElementById("tonsReadout");
+    const grossVolReadoutEl = document.getElementById("grossVolReadout");
+    const tonFormulaTextEl = document.getElementById("tonFormulaText");
+    const unitPriceInputEl = document.getElementById("unitPriceInput");
+    const priceUnitSelectEl = document.getElementById("priceUnitSelect");
+    const vatPctInputEl = document.getElementById("vatPctInput");
+    const vatBreakdownTextEl = document.getElementById("vatBreakdownText");
+    const liveCostResultEl = document.getElementById("liveCostResult");
+    const truckCapInputEl = document.getElementById("truckCapInput");
+    const truckUnitSelectEl = document.getElementById("truckUnitSelect");
+    const trucksReadoutEl = document.getElementById("trucksReadout");
+    const trucksPanel = document.getElementById("trucksPanel");
+
     const addToBoqBtn = document.getElementById("addToBoqBtn");
     const exportSheetExcelBtn = document.getElementById("exportSheetExcelBtn");
     const exportSheetPdfBtn = document.getElementById("exportSheetPdfBtn");
     const topPdfBtn = document.getElementById("topPdfBtn");
     const topExcelBtn = document.getElementById("topExcelBtn");
-
-    const tonnagePanel = document.getElementById("tonnagePanel");
-    const tonnagePanelTitle = document.getElementById("tonnagePanelTitle");
-    const densityInputEl = document.getElementById("densityInput");
-    const tonsReadoutEl = document.getElementById("tonsReadout");
-    const tonFormulaTextEl = document.getElementById("tonFormulaText");
-    const unitPriceInputEl = document.getElementById("unitPriceInput");
-    const priceUnitSelectEl = document.getElementById("priceUnitSelect");
-    const liveCostResultEl = document.getElementById("liveCostResult");
 
     const totalM3El = document.getElementById("totalM3");
     const totalM2El = document.getElementById("totalM2");
@@ -1395,23 +1826,21 @@
     const exportBoqPdfBtn = document.getElementById("exportBoqPdfBtn");
     const clearAllBtn = document.getElementById("clearAllBtn");
 
+    // PDF & Install Modal DOM
     const pdfModal = document.getElementById("pdfModal");
     const reportPaperEl = document.getElementById("reportPaper");
     const closePdfModalBtn = document.getElementById("closePdfModalBtn");
     const modalDownloadPdfBtn = document.getElementById("modalDownloadPdfBtn");
     const modalPrintBtn = document.getElementById("modalPrintBtn");
 
-    const installModal = document.getElementById("installModal");
-    const openInstallBtn = document.getElementById("openInstallBtn");
-    const closeInstallModalBtn = document.getElementById("closeInstallModalBtn");
-    const closeInstallModalBtn2 = document.getElementById("closeInstallModalBtn2");
     const toastEl = document.getElementById("toast");
 
-    function createInitialRows() {
+    const SECTOR_MATERIALS = ["سن", "رمل", "أسفلت", "خرسانة عادية", "خرسانة مسلحة", "تربة إحلال", "بلاط / إنترلوك", "مخصص"];
+
+    function createInitialSectors() {
       return [
-        { id: 1, length: "", width: "", thickness: "" },
-        { id: 2, length: "", width: "", thickness: "" },
-        { id: 3, length: "", width: "", thickness: "" }
+        { id: 1, material: "", from: "", to: "", length: "", width: "", avgWidth: "", widthReadings: [], thickness: "" },
+        { id: 2, material: "", from: "", to: "", length: "", width: "", avgWidth: "", widthReadings: [], thickness: "" }
       ];
     }
 
@@ -1427,9 +1856,7 @@
     function saveJson(key, value) {
       try {
         localStorage.setItem(key, JSON.stringify(value));
-      } catch (e) {
-        // Storage unavailable
-      }
+      } catch (e) {}
     }
 
     function loadDraft() {
@@ -1438,7 +1865,10 @@
         state = {
           ...state,
           ...saved,
-          rows: Array.isArray(saved.rows) && saved.rows.length > 0 ? saved.rows : createInitialRows(),
+          sectors:
+            Array.isArray(saved.sectors) && saved.sectors.length > 0
+              ? saved.sectors
+              : createInitialSectors(),
           items: Array.isArray(saved.items) ? saved.items : []
         };
       }
@@ -1467,12 +1897,76 @@
       return Math.round((Number(num) || 0) * f) / f;
     }
 
+    const _libCache = {};
+    function loadScriptOnce(url) {
+      if (_libCache[url]) return _libCache[url];
+      _libCache[url] = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = url;
+        s.async = true;
+        s.onload = () => resolve(true);
+        s.onerror = () => {
+          delete _libCache[url];
+          reject(new Error("failed"));
+        };
+        document.head.appendChild(s);
+      });
+      return _libCache[url];
+    }
+    async function ensureXlsx() {
+      if (typeof XLSX !== "undefined" && XLSX && XLSX.utils) return true;
+      showToast("جاري تحميل مكتبة Excel...");
+      await loadScriptOnce("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js");
+      return typeof XLSX !== "undefined" && XLSX && XLSX.utils;
+    }
+    async function ensurePdfLibs() {
+      const ok1 = typeof html2canvas !== "undefined";
+      const ok2 = typeof window.jspdf !== "undefined" && window.jspdf && window.jspdf.jsPDF;
+      if (ok1 && ok2) return true;
+      showToast("جاري تحميل مكتبة PDF...");
+      await Promise.all([
+        ok1 ? Promise.resolve() : loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"),
+        ok2 ? Promise.resolve() : loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js")
+      ]);
+      return true;
+    }
+
     function escapeHtml(str) {
       return String(str ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function normalizeDigits(str) {
+      return String(str ?? "")
+        .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+        .replace(/،/g, ".")
+        .trim();
+    }
+
+    function parseStationValue(val) {
+      const s = normalizeDigits(val);
+      if (!s) return NaN;
+      if (s.includes("+")) {
+        const parts = s.split("+");
+        if (parts.length !== 2) return NaN;
+        const km = parseFloat(parts[0]);
+        const m = parseFloat(parts[1]);
+        if (!Number.isFinite(km) || !Number.isFinite(m)) return NaN;
+        return km * 1000 + m;
+      }
+      return parseFloat(s);
+    }
+
+    function defaultRoadLayers() {
+      return [
+        { id: 1, name: "تربة إحلال", thicknessCm: "30", density: "1.80", price: "" },
+        { id: 2, name: "طبقة أساس (سن)", thicknessCm: "25", density: "1.55", price: "" },
+        { id: 3, name: "طبقة رابطة (أسفلت)", thicknessCm: "6", density: "2.35", price: "" },
+        { id: 4, name: "طبقة سطحية (أسفلت)", thicknessCm: "5", density: "2.35", price: "" }
+      ];
     }
 
     function getActiveMaterialName() {
@@ -1484,10 +1978,7 @@
 
     /* ========= Projects Management ========= */
     function getTotalsForItems(list) {
-      let sumM3 = 0;
-      let sumM2 = 0;
-      let sumTons = 0;
-      let sumCost = 0;
+      let sumM3 = 0, sumM2 = 0, sumTons = 0, sumCost = 0;
       (list || []).forEach((item) => {
         if (item.mode === "m3") sumM3 += Number(item.total) || 0;
         else sumM2 += Number(item.total) || 0;
@@ -1507,15 +1998,21 @@
         name,
         updatedAt: new Date().toISOString().slice(0, 10),
         mode: state.mode,
+        reportAuthor: state.reportAuthor,
+        sectorsText: state.sectorsText,
         reportDate: state.reportDate,
         material: state.material,
         customMaterial: state.customMaterial,
         note: state.note,
         thicknessUnit: state.thicknessUnit,
         density: state.density,
+        wastePct: state.wastePct,
         unitPrice: state.unitPrice,
         priceUnit: state.priceUnit,
-        rows: JSON.parse(JSON.stringify(state.rows)),
+        vatPct: state.vatPct,
+        truckCap: state.truckCap,
+        truckUnit: state.truckUnit,
+        sectors: JSON.parse(JSON.stringify(state.sectors)),
         items: JSON.parse(JSON.stringify(state.items))
       };
 
@@ -1542,22 +2039,31 @@
         activeProjectId: proj.id,
         mode: proj.mode || "m3",
         projectName: proj.name || "",
+        reportAuthor: proj.reportAuthor || "",
+        sectorsText: proj.sectorsText || "",
         reportDate: proj.reportDate || new Date().toISOString().slice(0, 10),
         material: proj.material || "رمل",
         customMaterial: proj.customMaterial || "",
         note: proj.note || "",
         thicknessUnit: proj.thicknessUnit || "cm",
-        density: proj.density ?? (DEFAULT_DENSITIES[proj.material] || 1.8),
+        density: proj.density ?? (DEFAULT_DENSITIES[proj.material] || 1.6),
+        wastePct: proj.wastePct ?? "0",
         unitPrice: proj.unitPrice || "",
         priceUnit: proj.priceUnit || (proj.mode === "m2" ? "m2" : proj.material === "أسفلت" ? "ton" : "m3"),
-        rows: Array.isArray(proj.rows) && proj.rows.length > 0 ? JSON.parse(JSON.stringify(proj.rows)) : createInitialRows(),
+        vatPct: proj.vatPct ?? "0",
+        truckCap: proj.truckCap || "",
+        truckUnit: proj.truckUnit || "m3",
+        sectors:
+          Array.isArray(proj.sectors) && proj.sectors.length > 0
+            ? JSON.parse(JSON.stringify(proj.sectors))
+            : createInitialSectors(),
         items: Array.isArray(proj.items) ? JSON.parse(JSON.stringify(proj.items)) : []
       };
 
       saveDraft();
       syncControlsFromState();
-      renderSheetRows();
-      updateSheetCalculations();
+      renderSectorRows();
+      updateCalculations();
       renderBoqTable();
       renderProjects();
       showToast(`تم فتح المشروع: ${proj.name}`);
@@ -1568,21 +2074,27 @@
         activeProjectId: null,
         mode: "m3",
         projectName: "",
+        reportAuthor: "",
+        sectorsText: "",
         reportDate: new Date().toISOString().slice(0, 10),
         material: "رمل",
         customMaterial: "",
         note: "",
         thicknessUnit: "cm",
         density: 1.60,
+        wastePct: "0",
         unitPrice: "",
         priceUnit: "m3",
-        rows: createInitialRows(),
+        vatPct: "0",
+        truckCap: "",
+        truckUnit: "m3",
+        sectors: createInitialSectors(),
         items: []
       };
       saveDraft();
       syncControlsFromState();
-      renderSheetRows();
-      updateSheetCalculations();
+      renderSectorRows();
+      updateCalculations();
       renderBoqTable();
       renderProjects();
       projectNameEl.focus();
@@ -1646,21 +2158,29 @@
         .join("");
     }
 
-    /* ========= UI Sync & Sheet Calculations ========= */
+    /* ========= UI Sync & Sector Calculations ========= */
     function syncControlsFromState() {
       modeVolumeBtn.classList.toggle("active", state.mode === "m3");
       modeAreaBtn.classList.toggle("active", state.mode === "m2");
       projectNameEl.value = state.projectName;
       reportDateEl.value = state.reportDate;
+      reportAuthorEl.value = state.reportAuthor || "";
+      sectorsTextEl.value = state.sectorsText || "";
       materialEl.value = state.material;
       customMaterialEl.value = state.customMaterial;
       customMatInputWrap.classList.toggle("hidden", state.material !== "مخصص");
       noteEl.value = state.note;
+      const calcMethodEl = document.getElementById("calcMethod");
+      if (calcMethodEl) {
+        calcMethodEl.value = state.calcMethod || "standard";
+        const cmWrap = document.getElementById("calcMethodWrap");
+        if (cmWrap) cmWrap.classList.toggle("hidden", state.mode !== "m3");
+      }
       thicknessUnitEl.value = state.thicknessUnit;
       thicknessUnitWrap.classList.toggle("hidden", state.mode === "m2");
       thThickness.classList.toggle("hidden", state.mode === "m2");
       avgThickFooterCell.classList.toggle("hidden", state.mode === "m2");
-      thUnitLabel.textContent = state.thicknessUnit === "cm" ? "سم" : "م";
+      const _tul = document.getElementById("thUnitLabel"); if (_tul) _tul.textContent = state.thicknessUnit === "cm" ? "سم" : "م";
       thQty.textContent = state.mode === "m3" ? "المكعب (م³)" : "المسطح (م²)";
       tonnagePanel.classList.toggle("hidden", state.mode === "m2");
       tonnagePanelTitle.textContent =
@@ -1668,248 +2188,323 @@
           ? "حساب طن الأسفلت (تلقائي)"
           : `حساب الوزن بالطن (${getActiveMaterialName()})`;
       densityInputEl.value = state.density;
+      wastePctInputEl.value = state.wastePct ?? "0";
       unitPriceInputEl.value = state.unitPrice;
       priceUnitSelectEl.value = state.priceUnit;
+      vatPctInputEl.value = state.vatPct ?? "0";
+      truckCapInputEl.value = state.truckCap || "";
+      truckUnitSelectEl.value = state.truckUnit || "m3";
+      trucksPanel.classList.toggle("hidden", state.mode === "m2");
     }
 
-    function renderSheetRows() {
-      sheetBody.innerHTML = state.rows
-        .map((r, idx) => {
+    function getSectorMatLabel(sec) {
+      const m = (sec.material || "").trim();
+      return m || getActiveMaterialName();
+    }
+
+    function renderSectorRows() {
+      const isAvgEnd = state.mode === "m3" && state.calcMethod === "avg_end";
+      const thCol4 = document.getElementById("thCol4");
+      const thThick = document.getElementById("thThickness");
+      const thHint = document.getElementById("tableHint");
+      if (thCol4) thCol4.textContent = isAvgEnd ? "مساحة A₁ (م²)" : "العرض (م)";
+      if (thThick) {
+        if (isAvgEnd) {
+          thThick.innerHTML = 'مساحة A₂ (م²)';
+          thThick.classList.remove("hidden");
+        } else {
+          thThick.textContent = `السُمك (${state.thicknessUnit === "cm" ? "سم" : "م"})`;
+          thThick.classList.toggle("hidden", state.mode !== "m3");
+        }
+      }
+      if (thHint) {
+        thHint.innerHTML = isAvgEnd
+          ? 'وضع <strong>متوسط القطاعين (حفر وردم)</strong>: اكتب <strong>من / إلى</strong> (يدعم <code>0+000</code>) أو الطول، ثم أدخل مساحتي القطاعين <strong>A₁</strong> و<strong>A₂</strong> (م²) ليحسب <code>(A₁+A₂)/2 × L</code>.'
+          : 'اكتب <strong>من</strong> و<strong>إلى</strong> بالأرقام العادية أو بنظام المحطات مثل <code>0+850</code> إلى <code>1+200</code> وهيحسب <strong>الطول (م)</strong> تلقائيًا — أو ارفع شيت المسّاح من زر <strong>استيراد Excel</strong>.';
+      }
+
+      sheetBody.innerHTML = state.sectors
+        .map((sec, idx) => {
           const thickCell =
             state.mode === "m3"
-              ? `<td><input type="number" inputmode="decimal" min="0" step="any" class="cell-input" data-idx="${idx}" data-field="thickness" value="${escapeHtml(r.thickness)}" placeholder="${idx === 0 ? "15" : "نفس الأول"}" /></td>`
+              ? `<td><input type="number" inputmode="decimal" min="0" step="any" class="cell-input" data-idx="${idx}" data-field="thickness" value="${escapeHtml(sec.thickness)}" placeholder="${isAvgEnd ? "مساحة A₂" : (idx === 0 ? "15" : "نفس الأول")}" /></td>`
               : "";
+
           return `
             <tr>
               <td class="idx-col">${idx + 1}</td>
-              <td><input type="number" inputmode="decimal" min="0" step="any" class="cell-input" data-idx="${idx}" data-field="length" value="${escapeHtml(r.length)}" placeholder="${idx === 0 ? "50" : "نفس الأول"}" /></td>
-              <td><input type="number" inputmode="decimal" min="0" step="any" class="cell-input" data-idx="${idx}" data-field="width" value="${escapeHtml(r.width)}" placeholder="6.5" /></td>
-              <td class="calc-cell calc-avg" id="rowAvg_${idx}">—</td>
+              <td><input type="text" inputmode="text" class="cell-input" data-idx="${idx}" data-field="from" value="${escapeHtml(sec.from)}" placeholder="0+000" /></td>
+              <td><input type="text" inputmode="text" class="cell-input" data-idx="${idx}" data-field="to" value="${escapeHtml(sec.to)}" placeholder="0+050" /></td>
+              <td><input type="number" inputmode="decimal" min="0" step="any" class="cell-input" data-idx="${idx}" data-field="length" value="${escapeHtml(sec.length)}" placeholder="50" /></td>
+              <td><input type="number" inputmode="decimal" min="0" step="any" class="cell-input" data-idx="${idx}" data-field="width" value="${escapeHtml(sec.width)}" placeholder="${isAvgEnd ? "مساحة A₁" : "6.5"}" /></td>
               ${thickCell}
               <td class="calc-cell calc-qty" id="rowQty_${idx}">0.00</td>
-              <td><button type="button" class="btn-row-del" data-del-idx="${idx}" title="حذف الصف">×</button></td>
+              <td><button type="button" class="btn-row-del" data-del-idx="${idx}" title="حذف القطاع">×</button></td>
             </tr>
           `;
         })
         .join("");
     }
 
-    function computeSheetData() {
-      const validWidths = state.rows
-        .map((r) => parseFloat(r.width))
-        .filter((v) => Number.isFinite(v) && v > 0);
+    function computeSectorsData() {
+      const unitFactor = state.thicknessUnit === "cm" ? 0.01 : 1;
+      const firstValidThickRaw =
+        state.sectors.map((s) => parseFloat(s.thickness)).find((v) => Number.isFinite(v) && v > 0) || 0;
 
-      const overallAvgWidth =
-        validWidths.length > 0
-          ? validWidths.reduce((a, b) => a + b, 0) / validWidths.length
+      let activeCount = 0;
+      let sumLength = 0;
+      let grandTotal = 0;
+      let totalTons = 0;
+      const validWidths = [];
+      const validThicks = [];
+      const byMaterial = {};
+
+      const isAvgEnd = state.mode === "m3" && state.calcMethod === "avg_end";
+      const computed = state.sectors.map((sec) => {
+        const fromVal = parseStationValue(sec.from);
+        const toVal = parseStationValue(sec.to);
+        const lenVal = parseFloat(sec.length);
+        const widthVal = parseFloat(sec.width);
+        const thickVal = parseFloat(sec.thickness);
+
+        const hasFromTo = Number.isFinite(fromVal) && Number.isFinite(toVal);
+        const effectiveLen = Number.isFinite(lenVal) && lenVal > 0 ? lenVal : 0;
+        const effectiveW = Number.isFinite(widthVal) && widthVal > 0 ? widthVal : 0;
+        const effectiveThickRaw = isAvgEnd
+          ? (Number.isFinite(thickVal) && thickVal >= 0 ? thickVal : 0)
+          : (Number.isFinite(thickVal) && thickVal > 0 ? thickVal : firstValidThickRaw);
+        const effectiveThickM = isAvgEnd ? effectiveThickRaw : effectiveThickRaw * unitFactor;
+
+        const matKey = sec.material || state.material || "رمل";
+        const matLabel = getSectorMatLabel(sec);
+        const matDensity = DEFAULT_DENSITIES[matKey] ?? (parseFloat(state.density) || 1.8);
+
+        const isRowActive = hasFromTo || effectiveLen > 0 || effectiveW > 0 || (isAvgEnd && effectiveThickRaw > 0);
+        let qty = 0;
+        if (effectiveLen > 0) {
+          if (isAvgEnd) {
+            const a1 = Number.isFinite(widthVal) && widthVal >= 0 ? widthVal : 0;
+            const a2 = Number.isFinite(thickVal) && thickVal >= 0 ? thickVal : a1;
+            qty = ((a1 + a2) / 2) * effectiveLen;
+          } else if (effectiveW > 0) {
+            qty = state.mode === "m3" ? effectiveLen * effectiveW * effectiveThickM : effectiveLen * effectiveW;
+          }
+        }
+        const rowTons = state.mode === "m3" ? qty * matDensity : 0;
+
+        if (isRowActive && qty > 0) {
+          activeCount += 1;
+          sumLength += effectiveLen;
+          grandTotal += qty;
+          totalTons += rowTons;
+          validWidths.push(effectiveW);
+          if (effectiveThickRaw > 0) validThicks.push(effectiveThickRaw);
+
+          if (!byMaterial[matLabel]) {
+            byMaterial[matLabel] = { qty: 0, tons: 0, length: 0, count: 0 };
+          }
+          byMaterial[matLabel].qty += qty;
+          byMaterial[matLabel].tons += rowTons;
+          byMaterial[matLabel].length += effectiveLen;
+          byMaterial[matLabel].count += 1;
+        }
+
+        const readingsCount = Array.isArray(sec.widthReadings)
+          ? sec.widthReadings.filter((v) => Number.isFinite(parseFloat(v)) && parseFloat(v) > 0).length
           : 0;
 
-      const unitFactor = state.thicknessUnit === "cm" ? 0.01 : 1;
-      const firstValidLength =
-        state.rows.map((r) => parseFloat(r.length)).find((v) => Number.isFinite(v) && v > 0) || 0;
-      const firstValidThickRaw =
-        state.rows.map((r) => parseFloat(r.thickness)).find((v) => Number.isFinite(v) && v > 0) || 0;
-
-      const computedRows = state.rows.map((r) => {
-        const lRaw = parseFloat(r.length);
-        const wRaw = parseFloat(r.width);
-        const tRaw = parseFloat(r.thickness);
-
-        const hasL = Number.isFinite(lRaw) && lRaw > 0;
-        const hasW = Number.isFinite(wRaw) && wRaw > 0;
-        const hasT = Number.isFinite(tRaw) && tRaw > 0;
-
-        const usedL = hasL ? lRaw : firstValidLength;
-        const usedTRaw = hasT ? tRaw : firstValidThickRaw;
-        const usedTM = usedTRaw * unitFactor;
-        const isRowActive = hasL || hasW || (state.mode === "m3" && hasT);
-
-        const rowQty =
-          isRowActive && usedL > 0 && overallAvgWidth > 0
-            ? state.mode === "m3"
-              ? usedL * overallAvgWidth * usedTM
-              : usedL * overallAvgWidth
-            : 0;
-
         return {
-          rawLength: hasL ? lRaw : null,
-          rawWidth: hasW ? wRaw : null,
-          rawThick: hasT ? tRaw : null,
-          usedL,
-          usedTRaw,
-          usedTM,
-          avgWidth: overallAvgWidth,
-          rowQty,
-          isRowActive
+          material: matLabel,
+          density: matDensity,
+          from: sec.from !== "" ? sec.from : "",
+          to: sec.to !== "" ? sec.to : "",
+          length: effectiveLen,
+
+          width: effectiveW,
+          readingsCount,
+          thickRaw: effectiveThickRaw,
+          thickM: effectiveThickM,
+          qty,
+          tons: rowTons,
+          isRowActive: isRowActive && (effectiveLen > 0 || effectiveW > 0)
         };
       });
 
-      const explicitLengths = computedRows.filter((c) => c.rawLength !== null).map((c) => c.rawLength);
-      const sumLengths = explicitLengths.reduce((a, b) => a + b, 0);
-
-      let grandTotal = 0;
-      if (explicitLengths.length > 1) {
-        grandTotal = computedRows
-          .filter((c) => c.rawLength !== null)
-          .reduce((acc, c) => acc + c.rowQty, 0);
-      } else {
-        const thickM = firstValidThickRaw * unitFactor;
-        if (firstValidLength > 0 && overallAvgWidth > 0) {
-          grandTotal =
-            state.mode === "m3"
-              ? firstValidLength * overallAvgWidth * thickM
-              : firstValidLength * overallAvgWidth;
-        }
-      }
-
-      const validThicks = state.rows
-        .map((r) => parseFloat(r.thickness))
-        .filter((v) => Number.isFinite(v) && v > 0);
+      const avgWidth =
+        validWidths.length > 0 ? validWidths.reduce((a, b) => a + b, 0) / validWidths.length : 0;
       const avgThickRaw =
-        validThicks.length > 0
-          ? validThicks.reduce((a, b) => a + b, 0) / validThicks.length
-          : 0;
+        validThicks.length > 0 ? validThicks.reduce((a, b) => a + b, 0) / validThicks.length : 0;
 
       return {
-        computedRows,
-        validWidthCount: validWidths.length,
-        overallAvgWidth,
-        firstValidLength,
-        explicitLengthCount: explicitLengths.length,
-        sumLengths,
+        computed,
+        activeCount,
+        sumLength,
+        avgWidth,
         avgThickRaw,
-        firstValidThickRaw,
         grandTotal,
+        totalTons,
+        byMaterial,
         unitFactor
       };
     }
 
-    function updateSheetCalculations() {
-      const data = computeSheetData();
+    function updateCalculations() {
+      const data = computeSectorsData();
       const unitLabel = state.mode === "m3" ? "م³" : "م²";
       const thickUnitShort = state.thicknessUnit === "cm" ? "سم" : "م";
 
-      data.computedRows.forEach((c, idx) => {
-        const avgCell = document.getElementById(`rowAvg_${idx}`);
+      data.computed.forEach((c, idx) => {
         const qtyCell = document.getElementById(`rowQty_${idx}`);
-        if (avgCell) {
-          avgCell.textContent =
-            data.overallAvgWidth > 0 && c.isRowActive ? formatNum(data.overallAvgWidth) : "—";
-        }
-        if (qtyCell) {
-          qtyCell.textContent = formatNum(c.rowQty);
-        }
+        if (qtyCell) qtyCell.textContent = formatNum(c.qty);
       });
 
-      sumLengthCell.textContent =
-        data.explicitLengthCount > 1
-          ? `${formatNum(data.sumLengths)} م`
-          : `${formatNum(data.firstValidLength)} م`;
-      countWidthCell.textContent = `${data.validWidthCount} قراءات`;
-      avgWidthFooterCell.textContent = `${formatNum(data.overallAvgWidth)} م`;
+      sectorCountCell.textContent = `${data.activeCount} قطاعات`;
+      sumLengthCell.textContent = `${formatNum(data.sumLength)} م`;
+      avgWidthFooterCell.textContent = data.avgWidth > 0 ? `${formatNum(data.avgWidth)} م` : "—";
       avgThickFooterCell.textContent =
         data.avgThickRaw > 0 ? `${formatNum(data.avgThickRaw)} ${thickUnitShort}` : "—";
       sheetTotalCell.textContent = `${formatNum(data.grandTotal)} ${unitLabel}`;
       liveResultEl.textContent = `${formatNum(data.grandTotal)} ${unitLabel}`;
 
       const density = Math.max(0, parseFloat(state.density) || 0);
-      const tons = state.mode === "m3" ? data.grandTotal * density : 0;
-      tonsReadoutEl.value = `${formatNum(tons)} طن`;
-      tonFormulaTextEl.textContent =
-        state.mode === "m3" && data.grandTotal > 0
-          ? `${formatNum(data.grandTotal)} م³ × ${density.toFixed(2)} = ${formatNum(tons)} طن`
-          : "الحجم (م³) × الكثافة";
+      const wastePct = Math.max(0, parseFloat(state.wastePct) || 0);
+      const wasteFactor = 1 + wastePct / 100;
+      const grossQty = data.grandTotal * wasteFactor;
+      const matKeys = Object.keys(data.byMaterial);
+      const baseTons =
+        state.mode === "m3"
+          ? matKeys.length > 1
+            ? data.totalTons
+            : data.grandTotal * density
+          : 0;
+      const tons = baseTons * wasteFactor;
 
+      tonsReadoutEl.textContent = `${formatNum(tons)} طن`;
+      grossVolReadoutEl.textContent = `${formatNum(grossQty)} ${unitLabel}`;
+      tonFormulaTextEl.textContent = wastePct > 0 ? `شامل +${wastePct}% هالك/دمك` : "الصافي";
+
+      if (matKeys.length === 0) {
+        matSummaryBar.innerHTML = "";
+      } else {
+        matSummaryBar.innerHTML = matKeys
+          .map((m) => {
+            const info = data.byMaterial[m];
+            const tonPart = state.mode === "m3" ? ` <span class="ton-txt">(${formatNum(info.tons * wasteFactor)} طن)</span>` : "";
+            return `<div class="mat-pill">${escapeHtml(m)}: <strong>${formatNum(info.qty * wasteFactor)} ${unitLabel}</strong>${tonPart}</div>`;
+          })
+          .join("");
+      }
+
+      // Truck trips calculation
+      const truckCap = Math.max(0, parseFloat(state.truckCap) || 0);
+      if (state.mode === "m3" && truckCap > 0 && grossQty > 0) {
+        const loadBase = state.truckUnit === "ton" ? tons : grossQty;
+        const trips = Math.ceil(loadBase / truckCap);
+        trucksReadoutEl.value = `${trips} نقلة`;
+      } else {
+        trucksReadoutEl.value = "—";
+      }
+
+      // Pricing + optional VAT %
       const unitPrice = Math.max(0, parseFloat(state.unitPrice) || 0);
-      let costQty = 0;
-      if (state.priceUnit === "ton") costQty = tons;
-      else if (state.priceUnit === "m3" && state.mode === "m3") costQty = data.grandTotal;
-      else if (state.priceUnit === "m2" && state.mode === "m2") costQty = data.grandTotal;
-      else costQty = data.grandTotal;
-      const liveCost = unitPrice > 0 ? costQty * unitPrice : 0;
+      const vatPct = Math.max(0, parseFloat(state.vatPct) || 0);
+      const costQty = state.priceUnit === "ton" ? tons : grossQty;
+      const netCost = unitPrice > 0 ? costQty * unitPrice : 0;
+      const vatAmt = netCost * (vatPct / 100);
+      const liveCost = netCost + vatAmt;
+      vatBreakdownTextEl.textContent =
+        vatPct > 0 && netCost > 0
+          ? `${formatNum(netCost)} + ${formatNum(vatAmt)} ضريبة`
+          : `${formatNum(netCost)} ج.م`;
       liveCostResultEl.textContent = `${formatNum(liveCost)} ج.م`;
 
       if (data.grandTotal <= 0) {
         formulaTextEl.textContent =
           state.mode === "m3"
-            ? "أدخل الطول والعرض والسُمك داخل الشيت لبدء الحساب"
-            : "أدخل الطول والعرض داخل الشيت لبدء الحساب";
-        return;
-      }
-
-      if (data.explicitLengthCount > 1) {
-        formulaTextEl.textContent = `مجموع ${data.explicitLengthCount} قطاعات بمتوسط عرض ${formatNum(data.overallAvgWidth)} م (${data.validWidthCount} قراءات)`;
+            ? "أدخل (من/إلى أو الطول) والعرض والسُمك داخل جدول القطاعات"
+            : "أدخل (من/إلى أو الطول) والعرض داخل جدول القطاعات";
       } else {
-        const thickM = data.firstValidThickRaw * data.unitFactor;
-        formulaTextEl.textContent =
-          state.mode === "m3"
-            ? `الطول ${formatNum(data.firstValidLength)} م × متوسط العرض ${formatNum(data.overallAvgWidth)} م × السُمك ${thickM.toFixed(3)} م`
-            : `الطول ${formatNum(data.firstValidLength)} م × متوسط العرض ${formatNum(data.overallAvgWidth)} م`;
+        formulaTextEl.textContent = `إجمالي ${data.activeCount} قطاعات بطول كلي ${formatNum(data.sumLength)} م`;
       }
     }
 
-    function addRow(focusField = null) {
-      state.rows.push({ id: Date.now() + Math.random(), length: "", width: "", thickness: "" });
+    function addSectorRow(focusFrom = false) {
+      const prev = state.sectors[state.sectors.length - 1];
+      const nextFrom = prev && prev.to !== "" ? prev.to : "";
+      state.sectors.push({
+        id: Date.now() + Math.random(),
+        material: "",
+        from: nextFrom,
+        to: "",
+        length: "",
+        width: "",
+        avgWidth: "",
+        widthReadings: [],
+        thickness: ""
+      });
       saveDraft();
-      renderSheetRows();
-      updateSheetCalculations();
-      if (focusField) {
-        const el = sheetBody.querySelector(
-          `input[data-idx="${state.rows.length - 1}"][data-field="${focusField}"]`
+      renderSectorRows();
+      updateCalculations();
+      if (focusFrom) {
+        const idx = state.sectors.length - 1;
+        const target = sheetBody.querySelector(
+          `input[data-idx="${idx}"][data-field="${nextFrom !== "" ? "to" : "from"}"]`
         );
-        if (el) el.focus();
+        if (target) target.focus();
       }
     }
 
-    function addSheetToBoq() {
-      const data = computeSheetData();
-      if (data.firstValidLength <= 0) {
-        showToast("أدخل الطول أولاً داخل الشيت");
-        return;
-      }
-      if (data.validWidthCount === 0) {
-        showToast("أدخل قراءة عرض واحدة على الأقل");
-        return;
-      }
-      if (state.mode === "m3" && data.firstValidThickRaw <= 0) {
-        showToast("أدخل السُمك لحساب المكعب (م³)");
+    /* ========= BOQ Table ========= */
+    function addSectorsToBoq() {
+      const data = computeSectorsData();
+      if (data.grandTotal <= 0) {
+        showToast("أدخل بيانات قطاع واحد على الأقل أولاً");
         return;
       }
 
       const thickUnitShort = state.thicknessUnit === "cm" ? "سم" : "م";
-      const displayLength =
-        data.explicitLengthCount > 1 ? data.sumLengths : data.firstValidLength;
-
-      const density = Math.max(0, parseFloat(state.density) || 0);
-      const tons = state.mode === "m3" ? roundNum(data.grandTotal * density) : 0;
+      const wastePct = Math.max(0, parseFloat(state.wastePct) || 0);
+      const wasteFactor = 1 + wastePct / 100;
+      const vatPct = Math.max(0, parseFloat(state.vatPct) || 0);
+      const vatFactor = 1 + vatPct / 100;
       const unitPrice = Math.max(0, parseFloat(state.unitPrice) || 0);
-      let costQty = data.grandTotal;
-      if (state.priceUnit === "ton") costQty = state.mode === "m3" ? data.grandTotal * density : 0;
-      const cost = unitPrice > 0 ? roundNum(costQty * unitPrice) : 0;
       const priceUnitLabel = state.priceUnit === "ton" ? "طن" : state.priceUnit === "m2" ? "م²" : "م³";
+      const activeSectors = data.computed.filter((c) => c.qty > 0);
 
-      state.items.push({
-        id: Date.now(),
-        material: getActiveMaterialName(),
-        note: state.note.trim(),
-        mode: state.mode,
-        length: roundNum(displayLength),
-        avgWidth: roundNum(data.overallAvgWidth),
-        widthCount: data.validWidthCount,
-        thicknessText: state.mode === "m3" ? `${formatNum(data.avgThickRaw)} ${thickUnitShort}` : "—",
-        total: roundNum(data.grandTotal),
-        density: state.mode === "m3" ? density : 0,
-        tons,
-        unitPrice,
-        priceUnitLabel,
-        cost
+      activeSectors.forEach((sec, idx) => {
+        const rangeText =
+          sec.from !== "" && sec.to !== "" ? `من ${sec.from} إلى ${sec.to}` : `قطاع ${idx + 1}`;
+        const secQtyGross = roundNum(sec.qty * wasteFactor);
+        const secTons = state.mode === "m3" ? roundNum(sec.tons * wasteFactor) : 0;
+        const costQty = state.priceUnit === "ton" ? secTons : secQtyGross;
+        const secCost = unitPrice > 0 ? roundNum(costQty * unitPrice * vatFactor) : 0;
+
+        state.items.push({
+          id: Date.now() + idx,
+          material: sec.material,
+          note: state.note.trim(),
+          rangeText,
+          sectorCount: 1,
+          mode: state.mode,
+          length: roundNum(sec.length),
+          avgWidth: roundNum(sec.width),
+          thicknessText: state.mode === "m3" ? `${formatNum(sec.thickRaw)} ${thickUnitShort}` : "—",
+          total: secQtyGross,
+          density: state.mode === "m3" ? sec.density : 0,
+          tons: secTons,
+          wastePct,
+          vatPct,
+          unitPrice,
+          priceUnitLabel,
+          cost: secCost
+        });
       });
 
       state.note = "";
       noteEl.value = "";
       saveDraft();
       renderBoqTable();
-      showToast("تمت إضافة البند إلى جدول الحصر المجمع");
+      showToast("تمت إضافة القطاعات إلى جدول الحصر المجمع");
     }
 
     function deleteBoqItem(id) {
@@ -1953,7 +2548,7 @@
 
       if (!hasItems) {
         tableContainer.innerHTML =
-          '<div class="empty-state">لا توجد بنود مضافة بعد — احسب في الشيت بالأعلى ثم اضغط "إضافة النتيجة".</div>';
+          '<div class="empty-state">لا توجد بنود مضافة بعد — احسب القطاعات بالأعلى ثم اضغط "إضافة القطاعات".</div>';
         return;
       }
 
@@ -1969,9 +2564,10 @@
           return `
             <tr>
               <td><strong>${escapeHtml(item.material)}</strong>${desc}</td>
+              <td>${escapeHtml(item.rangeText || "—")}</td>
               <td>${badge}</td>
               <td>${formatNum(item.length)} م</td>
-              <td>${formatNum(item.avgWidth)} م (${item.widthCount})</td>
+              <td>${formatNum(item.avgWidth)} م</td>
               <td>${escapeHtml(item.thicknessText)}</td>
               <td><strong>${formatNum(item.total)}</strong></td>
               <td style="color:#b45309;font-weight:700;">${tonsCell}</td>
@@ -1987,12 +2583,13 @@
           <thead>
             <tr>
               <th>البند</th>
+              <th>القطاعات</th>
               <th>الوحدة</th>
-              <th>الطول</th>
+              <th>الطول الكلي</th>
               <th>متوسط العرض</th>
               <th>السُمك</th>
               <th>الكمية</th>
-              <th>الوزن (طن)</th>
+              <th>الوزن</th>
               <th>التكلفة</th>
               <th>إجراء</th>
             </tr>
@@ -2000,7 +2597,7 @@
           <tbody>${bodyRows}</tbody>
           <tfoot>
             <tr>
-              <td colspan="5">الإجمالي الكلي</td>
+              <td colspan="6">الإجمالي الكلي</td>
               <td>${formatNum(sumM3)} م³ | ${formatNum(sumM2)} م²</td>
               <td>${formatNum(sumTons)} طن</td>
               <td colspan="2">${formatNum(sumCost)} ج.م</td>
@@ -2011,8 +2608,12 @@
     }
 
     /* ========= Real Excel (.xlsx) Export ========= */
-    function exportWorkbook(sheetData, sheetName, filename, colWidths) {
-      if (typeof XLSX !== "undefined" && XLSX && XLSX.utils) {
+    async function exportWorkbook(sheetData, sheetName, filename, colWidths) {
+      let hasXlsx = typeof XLSX !== "undefined" && XLSX && XLSX.utils;
+      if (!hasXlsx) {
+        try { hasXlsx = await ensureXlsx(); } catch (e) { hasXlsx = false; }
+      }
+      if (hasXlsx) {
         try {
           const wb = XLSX.utils.book_new();
           wb.Workbook = { Views: [{ RTL: true }] };
@@ -2028,9 +2629,7 @@
           triggerDownload(blob, filename);
           showToast(`تم تصدير ملف Excel: ${filename}`);
           return;
-        } catch (err) {
-          // Fall back to CSV
-        }
+        } catch (err) {}
       }
 
       const csv =
@@ -2060,74 +2659,78 @@
     }
 
     function buildSheetAoa() {
-      const data = computeSheetData();
+      const data = computeSectorsData();
       if (data.grandTotal <= 0) return null;
 
       const unitLabel = state.mode === "m3" ? "م³" : "م²";
       const thickUnitShort = state.thicknessUnit === "cm" ? "سم" : "م";
+      const author = state.reportAuthor.trim();
       const headerRow =
         state.mode === "m3"
-          ? ["م", "الطول (م)", "العرض (م)", "متوسط العرض (م)", `السُمك (${thickUnitShort})`, `المكعب (${unitLabel})`]
-          : ["م", "الطول (م)", "العرض (م)", "متوسط العرض (م)", `المسطح (${unitLabel})`];
+          ? ["م", "البند / الخامة", "من", "إلى", "الطول (م)", "العرض (م)", "قراءات العرض", `السُمك (${thickUnitShort})`, `المكعب (${unitLabel})`, "الوزن (طن)"]
+          : ["م", "البند / الخامة", "من", "إلى", "الطول (م)", "العرض (م)", "قراءات العرض", `المسطح (${unitLabel})`];
 
+      const titleRow = author ? ["حصر كميات", "", author] : ["حصر كميات"];
       const aoa = [
-        ["حصر كميات", "", ENGINEER_NAME],
+        titleRow,
         ["المشروع", state.projectName.trim() || "—", "التاريخ", state.reportDate || "—"],
-        ["البند", getActiveMaterialName(), "الوصف", state.note.trim() || "—"],
+        ["الوصف", state.note.trim() || "—"],
+        ...(state.sectorsText.trim() ? [["القطاعات", state.sectorsText.trim()]] : []),
         [],
         headerRow
       ];
 
       let serial = 0;
-      data.computedRows.forEach((c) => {
-        if (!c.isRowActive) return;
+      data.computed.forEach((c) => {
+        if (c.qty <= 0) return;
         serial += 1;
         if (state.mode === "m3") {
           aoa.push([
             serial,
-            roundNum(c.rawLength !== null ? c.rawLength : c.usedL),
-            c.rawWidth !== null ? roundNum(c.rawWidth) : "",
-            roundNum(data.overallAvgWidth),
-            roundNum(c.rawThick !== null ? c.rawThick : c.usedTRaw),
-            roundNum(c.rowQty)
+            c.material,
+            c.from,
+            c.to,
+            roundNum(c.length),
+            roundNum(c.width),
+            c.readingsCount > 0 ? c.readingsCount : 1,
+            roundNum(c.thickRaw),
+            roundNum(c.qty),
+            roundNum(c.tons)
           ]);
         } else {
           aoa.push([
             serial,
-            roundNum(c.rawLength !== null ? c.rawLength : c.usedL),
-            c.rawWidth !== null ? roundNum(c.rawWidth) : "",
-            roundNum(data.overallAvgWidth),
-            roundNum(c.rowQty)
+            c.material,
+            c.from,
+            c.to,
+            roundNum(c.length),
+            roundNum(c.width),
+            c.readingsCount > 0 ? c.readingsCount : 1,
+            roundNum(c.qty)
           ]);
         }
       });
 
       aoa.push([]);
-      const totalLen = data.explicitLengthCount > 1 ? data.sumLengths : data.firstValidLength;
-      const density = Math.max(0, parseFloat(state.density) || 0);
-      const tons = state.mode === "m3" ? roundNum(data.grandTotal * density) : 0;
+      const tons = state.mode === "m3" ? roundNum(data.totalTons) : 0;
       const unitPrice = Math.max(0, parseFloat(state.unitPrice) || 0);
       const costQty = state.priceUnit === "ton" ? tons : data.grandTotal;
       const cost = unitPrice > 0 ? roundNum(costQty * unitPrice) : 0;
 
       if (state.mode === "m3") {
-        aoa.push([
-          "الإجمالي",
-          roundNum(totalLen),
-          `${data.validWidthCount} قراءات`,
-          roundNum(data.overallAvgWidth),
-          roundNum(data.avgThickRaw),
-          roundNum(data.grandTotal)
-        ]);
-        aoa.push(["الكثافة (طن/م³)", density, "الوزن (طن)", tons]);
+        aoa.push(["الإجمالي", "", "", "", roundNum(data.sumLength), roundNum(data.avgWidth), "", roundNum(data.avgThickRaw), roundNum(data.grandTotal), tons]);
       } else {
-        aoa.push([
-          "الإجمالي",
-          roundNum(totalLen),
-          `${data.validWidthCount} قراءات`,
-          roundNum(data.overallAvgWidth),
-          roundNum(data.grandTotal)
-        ]);
+        aoa.push(["الإجمالي", "", "", "", roundNum(data.sumLength), roundNum(data.avgWidth), "", roundNum(data.grandTotal)]);
+      }
+
+      const matKeys = Object.keys(data.byMaterial);
+      if (matKeys.length > 0) {
+        aoa.push([]);
+        aoa.push(["ملخص حسب الخامة", `الكمية (${unitLabel})`, state.mode === "m3" ? "الوزن (طن)" : "", "إجمالي الطول (م)"]);
+        matKeys.forEach((m) => {
+          const info = data.byMaterial[m];
+          aoa.push([m, roundNum(info.qty), state.mode === "m3" ? roundNum(info.tons) : "", roundNum(info.length)]);
+        });
       }
       if (unitPrice > 0) {
         const pUnit = state.priceUnit === "ton" ? "طن" : state.priceUnit === "m2" ? "م²" : "م³";
@@ -2140,11 +2743,11 @@
     function exportCurrentSheetExcel() {
       const aoa = buildSheetAoa();
       if (!aoa) {
-        showToast("أدخل بيانات في الشيت أولاً قبل التصدير");
+        showToast("أدخل بيانات قطاع واحد على الأقل قبل التصدير");
         return;
       }
-      const widths = state.mode === "m3" ? [10, 14, 14, 18, 14, 16] : [10, 14, 14, 18, 16];
-      exportWorkbook(aoa, "حصر كميات", `hasr_sheet_${state.reportDate || "report"}.xlsx`, widths);
+      const widths = state.mode === "m3" ? [8, 16, 11, 11, 13, 13, 14, 13, 15, 13] : [8, 16, 11, 11, 13, 13, 14, 15];
+      exportWorkbook(aoa, "حصر القطاعات", `hasr_sectors_${state.reportDate || "report"}.xlsx`, widths);
     }
 
     function exportBoqExcel() {
@@ -2153,23 +2756,25 @@
         return;
       }
 
+      const author = state.reportAuthor.trim();
       const { sumM3, sumM2, sumTons, sumCost } = getTotalsForItems(state.items);
       const aoa = [
-        ["حصر كميات — الجدول المجمع", "", ENGINEER_NAME],
+        author ? ["حصر كميات — الجدول المجمع", "", author] : ["حصر كميات — الجدول المجمع"],
         ["المشروع", state.projectName.trim() || "—", "التاريخ", state.reportDate || "—"],
+        ...(state.sectorsText.trim() ? [["القطاعات", state.sectorsText.trim()]] : []),
         [],
-        ["م", "البند", "الوصف", "النوع", "الطول (م)", "متوسط العرض (م)", "عدد القراءات", "السُمك", "الكمية", "الوزن (طن)", "سعر الوحدة", "التكلفة (ج.م)"]
+        ["م", "البند", "القطاعات", "الوصف", "النوع", "الطول الكلي (م)", "متوسط العرض (م)", "السُمك", "الكمية", "الوزن (طن)", "سعر الوحدة", "التكلفة (ج.م)"]
       ];
 
       state.items.forEach((item, i) => {
         aoa.push([
           i + 1,
           item.material,
+          item.rangeText || "—",
           item.note || "—",
           item.mode === "m3" ? "مكعب م³" : "مسطح م²",
           roundNum(item.length),
           roundNum(item.avgWidth),
-          item.widthCount,
           item.thicknessText,
           roundNum(item.total),
           item.tons > 0 ? roundNum(item.tons) : "",
@@ -2185,7 +2790,7 @@
         aoa,
         "الحصر المجمع",
         `hasr_boq_${state.reportDate || "report"}.xlsx`,
-        [8, 16, 20, 12, 12, 15, 12, 12, 13, 13, 13, 15]
+        [8, 16, 16, 18, 12, 13, 14, 12, 13, 13, 13, 15]
       );
     }
 
@@ -2222,9 +2827,9 @@
       document.body.removeChild(ta);
     }
 
-    /* ========= Real PDF Export (html2canvas + jsPDF) + Preview Modal ========= */
+    /* ========= Real PDF Export (NO hardcoded name — uses editable reportAuthor) ========= */
     function buildReportHtml(scope) {
-      const data = computeSheetData();
+      const data = computeSectorsData();
       const includeSheet = scope === "sheet" || (scope === "auto" && data.grandTotal > 0);
       const includeBoq = scope === "boq" || (scope === "auto" && state.items.length > 0);
 
@@ -2234,12 +2839,13 @@
 
       const thickUnitShort = state.thicknessUnit === "cm" ? "سم" : "م";
       const unitLabel = state.mode === "m3" ? "م³" : "م²";
+      const author = state.reportAuthor.trim();
 
       let html = `
         <div class="report-head">
           <div>
             <h2>حصر كميات</h2>
-            <div class="eng-line">${ENGINEER_NAME}</div>
+            ${author ? `<div class="author-line">${escapeHtml(author)}</div>` : ""}
           </div>
           <div style="text-align:left;font-size:0.86rem;color:#334155;">
             <div>التاريخ: <strong>${escapeHtml(state.reportDate || "—")}</strong></div>
@@ -2250,58 +2856,117 @@
           <div><strong>البند:</strong> ${escapeHtml(getActiveMaterialName())}</div>
           <div><strong>الوصف:</strong> ${escapeHtml(state.note.trim() || "—")}</div>
         </div>
+        ${state.sectorsText.trim() ? `<div style="font-size:0.86rem;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:8px 12px;margin-bottom:12px;"><strong>القطاعات:</strong> ${escapeHtml(state.sectorsText.trim())}</div>` : ""}
       `;
 
       if (includeSheet && data.grandTotal > 0) {
-        const sheetRowsHtml = data.computedRows
-          .filter((c) => c.isRowActive)
+        const sheetRowsHtml = data.computed
+          .filter((c) => c.qty > 0)
           .map(
             (c, i) => `
             <tr>
               <td>${i + 1}</td>
-              <td>${formatNum(c.rawLength !== null ? c.rawLength : c.usedL)}</td>
-              <td>${c.rawWidth !== null ? formatNum(c.rawWidth) : "—"}</td>
-              <td>${formatNum(data.overallAvgWidth)}</td>
-              ${state.mode === "m3" ? `<td>${formatNum(c.rawThick !== null ? c.rawThick : c.usedTRaw)}</td>` : ""}
-              <td><strong>${formatNum(c.rowQty)}</strong></td>
+              <td><strong>${escapeHtml(c.material)}</strong></td>
+              <td>${escapeHtml(c.from || "—")}</td>
+              <td>${escapeHtml(c.to || "—")}</td>
+              <td>${formatNum(c.length)}</td>
+              <td>${formatNum(c.width)}${c.readingsCount > 0 ? ` (${c.readingsCount})` : ""}</td>
+              ${state.mode === "m3" ? `<td>${formatNum(c.thickRaw)}</td>` : ""}
+              <td><strong>${formatNum(c.qty)}</strong></td>
+              ${state.mode === "m3" ? `<td>${formatNum(c.tons)} طن</td>` : ""}
             </tr>`
           )
           .join("");
 
-        const totalLen = data.explicitLengthCount > 1 ? data.sumLengths : data.firstValidLength;
+        const matSummaryKeys = Object.keys(data.byMaterial);
+        const matSummaryHtml = matSummaryKeys.length > 0
+          ? `
+            <div class="report-sec-title">ملخص الكميات حسب الخامة</div>
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>الخامة</th>
+                  <th>عدد القطاعات</th>
+                  <th>إجمالي الطول (م)</th>
+                  <th>إجمالي الكمية (${unitLabel})</th>
+                  ${state.mode === "m3" ? `<th>إجمالي الوزن (طن)</th>` : ""}
+                </tr>
+              </thead>
+              <tbody>
+                ${matSummaryKeys
+                  .map((m) => {
+                    const info = data.byMaterial[m];
+                    return `
+                      <tr>
+                        <td><strong>${escapeHtml(m)}</strong></td>
+                        <td>${info.count}</td>
+                        <td>${formatNum(info.length)} م</td>
+                        <td><strong>${formatNum(info.qty)} ${unitLabel}</strong></td>
+                        ${state.mode === "m3" ? `<td>${formatNum(info.tons)} طن</td>` : ""}
+                      </tr>`;
+                  })
+                  .join("")}
+              </tbody>
+            </table>`
+          : "";
+
         html += `
-          <div class="report-sec-title">تفاصيل شيت الحصر (${state.mode === "m3" ? "مكعب م³" : "مسطح م²"})</div>
+          <div class="report-sec-title">تفاصيل القطاعات (${state.mode === "m3" ? "مكعب م³" : "مسطح م²"})</div>
           <table class="report-table">
             <thead>
               <tr>
                 <th>م</th>
+                <th>الخامة</th>
+                <th>من</th>
+                <th>إلى</th>
                 <th>الطول (م)</th>
                 <th>العرض (م)</th>
-                <th>متوسط العرض (م)</th>
                 ${state.mode === "m3" ? `<th>السُمك (${thickUnitShort})</th>` : ""}
                 <th>الكمية (${unitLabel})</th>
+                ${state.mode === "m3" ? `<th>الوزن</th>` : ""}
               </tr>
             </thead>
             <tbody>${sheetRowsHtml}</tbody>
             <tfoot>
               <tr>
                 <td>الإجمالي</td>
-                <td>${formatNum(totalLen)} م</td>
-                <td>${data.validWidthCount} قراءات</td>
-                <td>${formatNum(data.overallAvgWidth)} م</td>
+                <td colspan="3">${data.activeCount} قطاعات</td>
+                <td>${formatNum(data.sumLength)} م</td>
+                <td>${formatNum(data.avgWidth)} م</td>
                 ${state.mode === "m3" ? `<td>${formatNum(data.avgThickRaw)} ${thickUnitShort}</td>` : ""}
                 <td>${formatNum(data.grandTotal)} ${unitLabel}</td>
+                ${state.mode === "m3" ? `<td>${formatNum(data.totalTons)} طن</td>` : ""}
               </tr>
             </tfoot>
           </table>
+          ${matSummaryHtml}
           ${
-            state.mode === "m3"
-              ? `<div style="font-size:0.86rem;margin-bottom:8px;color:#78350f;font-weight:700;">الوزن بالطن (الكثافة ${parseFloat(state.density || 0).toFixed(2)} طن/م³): ${formatNum(data.grandTotal * (parseFloat(state.density) || 0))} طن</div>`
+            (parseFloat(state.wastePct) || 0) > 0
+              ? `<div style="font-size:0.85rem;margin-bottom:5px;color:#92400e;font-weight:700;">نسبة الهالك / الدمك (+${parseFloat(state.wastePct)}%): كمية الطلب الفعلي = ${formatNum(data.grandTotal * (1 + parseFloat(state.wastePct) / 100))} ${unitLabel}${state.mode === "m3" ? ` (${formatNum((Object.keys(data.byMaterial).length > 1 ? data.totalTons : data.grandTotal * (parseFloat(state.density) || 0)) * (1 + parseFloat(state.wastePct) / 100))} طن)` : ""}</div>`
+              : ""
+          }
+          ${
+            state.mode === "m3" && (parseFloat(state.truckCap) || 0) > 0 && data.grandTotal > 0
+              ? (() => {
+                  const wf = 1 + (Math.max(0, parseFloat(state.wastePct) || 0)) / 100;
+                  const baseT = Object.keys(data.byMaterial).length > 1 ? data.totalTons : data.grandTotal * (parseFloat(state.density) || 0);
+                  const loadB = state.truckUnit === "ton" ? baseT * wf : data.grandTotal * wf;
+                  const tr = Math.ceil(loadB / parseFloat(state.truckCap));
+                  return `<div style="font-size:0.85rem;margin-bottom:5px;color:#1d4ed8;font-weight:700;">عدد النقلات المطلوبة (حمولة القلاب ${parseFloat(state.truckCap)} ${state.truckUnit === "ton" ? "طن" : "م³"}): ${tr} نقلة</div>`;
+                })()
               : ""
           }
           ${
             (parseFloat(state.unitPrice) || 0) > 0
-              ? `<div style="font-size:0.86rem;margin-bottom:8px;color:#15803d;font-weight:700;">التكلفة التقديرية (سعر الوحدة ${formatNum(state.unitPrice)} ج.م / ${state.priceUnit === "ton" ? "طن" : state.priceUnit === "m2" ? "م²" : "م³"}): ${formatNum((state.priceUnit === "ton" ? data.grandTotal * (parseFloat(state.density) || 0) : data.grandTotal) * (parseFloat(state.unitPrice) || 0))} ج.م</div>`
+              ? (() => {
+                  const wf = 1 + (Math.max(0, parseFloat(state.wastePct) || 0)) / 100;
+                  const vp = Math.max(0, parseFloat(state.vatPct) || 0);
+                  const baseT = Object.keys(data.byMaterial).length > 1 ? data.totalTons : data.grandTotal * (parseFloat(state.density) || 0);
+                  const cQty = state.priceUnit === "ton" ? baseT * wf : data.grandTotal * wf;
+                  const netC = cQty * (parseFloat(state.unitPrice) || 0);
+                  const totC = netC * (1 + vp / 100);
+                  return `<div style="font-size:0.85rem;margin-bottom:6px;color:#15803d;font-weight:700;">التكلفة التقديرية (${formatNum(state.unitPrice)} ج.م / ${state.priceUnit === "ton" ? "طن" : state.priceUnit === "m2" ? "م²" : "م³"}${vp > 0 ? ` + ضريبة ${vp}%` : ""}): ${formatNum(totC)} ج.م</div>`;
+                })()
               : ""
           }
         `;
@@ -2315,9 +2980,10 @@
             <tr>
               <td>${i + 1}</td>
               <td>${escapeHtml(item.material)}${item.note ? " — " + escapeHtml(item.note) : ""}</td>
-              <td>${item.mode === "m3" ? "مكعب م³" : "مسطح م²"}</td>
+              <td>${escapeHtml(item.rangeText || "—")}</td>
+              <td>${item.mode === "m3" ? "م³" : "م²"}</td>
               <td>${formatNum(item.length)}</td>
-              <td>${formatNum(item.avgWidth)} (${item.widthCount})</td>
+              <td>${formatNum(item.avgWidth)}</td>
               <td>${escapeHtml(item.thicknessText)}</td>
               <td><strong>${formatNum(item.total)}</strong></td>
               <td>${item.tons > 0 ? formatNum(item.tons) + " طن" : "—"}</td>
@@ -2333,9 +2999,10 @@
               <tr>
                 <th>م</th>
                 <th>البند</th>
-                <th>النوع</th>
-                <th>الطول (م)</th>
-                <th>متوسط العرض (م)</th>
+                <th>القطاعات</th>
+                <th>وحدة</th>
+                <th>الطول</th>
+                <th>متوسط العرض</th>
                 <th>السُمك</th>
                 <th>الكمية</th>
                 <th>الوزن</th>
@@ -2345,7 +3012,7 @@
             <tbody>${boqRowsHtml}</tbody>
             <tfoot>
               <tr>
-                <td colspan="6">الإجمالي الكلي</td>
+                <td colspan="7">الإجمالي الكلي</td>
                 <td>${formatNum(sumM3)} م³ | ${formatNum(sumM2)} م²</td>
                 <td>${formatNum(sumTons)} طن</td>
                 <td>${formatNum(sumCost)} ج.م</td>
@@ -2355,18 +3022,18 @@
         `;
       }
 
-      html += `
-        <div class="report-sigs">
-          <div>إعداد: ${ENGINEER_NAME}<div class="sig-box">التوقيع</div></div>
-          <div>اعتماد<div class="sig-box">التوقيع</div></div>
-        </div>
-      `;
+      if (author) {
+        html += `
+          <div class="report-sigs" style="grid-template-columns:1fr;">
+            <div>${escapeHtml(author)}<div class="sig-box"></div></div>
+          </div>
+        `;
+      }
 
       return html;
     }
 
     function openPdfModal(scope) {
-      currentPdfScope = scope;
       const html = buildReportHtml(scope);
       if (!html) {
         showToast("أدخل بيانات في الشيت أو الجدول أولاً لإنشاء التقرير");
@@ -2378,68 +3045,178 @@
 
     async function downloadPdfFromModal() {
       if (typeof html2canvas === "undefined" || !window.jspdf || !window.jspdf.jsPDF) {
-        showToast("مكتبة PDF لم تتحمل — استخدم زر طباعة واختر Save as PDF");
-        return;
+        try {
+          await ensurePdfLibs();
+        } catch (e) {
+          showToast("تعذر تحميل مكتبة PDF — تأكد من الإنترنت أو استخدم زر طباعة");
+          return;
+        }
       }
 
       modalDownloadPdfBtn.disabled = true;
       const oldText = modalDownloadPdfBtn.textContent;
       modalDownloadPdfBtn.textContent = "جاري تجهيز PDF...";
 
+      let staging = null;
       try {
-        const canvas = await html2canvas(reportPaperEl, {
+        // Detect if wide tables (e.g. 8+ columns) exist -> use A4 Landscape for zero clipping
+        const maxCols = Array.from(reportPaperEl.querySelectorAll("table.report-table tr")).reduce(
+          (mx, tr) => Math.max(mx, tr.children.length),
+          0
+        );
+        const isLandscape = maxCols >= 8;
+        const renderWidthPx = isLandscape ? 1120 : 820;
+
+        // Clone into an off-screen fixed-width container so mobile viewports never squeeze or shift tables
+        staging = document.createElement("div");
+        staging.style.position = "fixed";
+        staging.style.top = "0";
+        staging.style.left = "-9999px";
+        staging.style.width = renderWidthPx + "px";
+        staging.style.background = "#ffffff";
+        staging.style.zIndex = "-1";
+        staging.style.padding = "0";
+
+        const clone = reportPaperEl.cloneNode(true);
+        clone.style.width = renderWidthPx + "px";
+        clone.style.minWidth = renderWidthPx + "px";
+        clone.style.border = "none";
+        clone.style.borderRadius = "0";
+        clone.style.padding = "28px 32px";
+        clone.style.boxSizing = "border-box";
+        clone.style.overflow = "visible";
+
+        staging.appendChild(clone);
+        document.body.appendChild(staging);
+
+        // Wait a frame so layout settles cleanly before capture
+        await new Promise((r) => setTimeout(r, 80));
+
+        const fullCanvas = await html2canvas(clone, {
           scale: 2,
           backgroundColor: "#ffffff",
-          useCORS: true
+          useCORS: true,
+          width: renderWidthPx,
+          windowWidth: renderWidthPx,
+          scrollX: 0,
+          scrollY: 0
         });
 
-        const imgData = canvas.toDataURL("image/png");
         const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF("p", "mm", "a4");
+        const pdf = new jsPDF(isLandscape ? "l" : "p", "mm", "a4");
         const pageW = pdf.internal.pageSize.getWidth();
         const pageH = pdf.internal.pageSize.getHeight();
         const margin = 8;
         const usableW = pageW - margin * 2;
-        const imgH = (canvas.height * usableW) / canvas.width;
+        const usableH = pageH - margin * 2;
 
-        let heightLeft = imgH;
-        let position = margin;
+        // Exact slice height in canvas pixels matching one A4 printable page
+        const pxPerMm = fullCanvas.width / usableW;
+        const pageSliceHeightPx = Math.floor(usableH * pxPerMm);
 
-        pdf.addImage(imgData, "PNG", margin, position, usableW, imgH);
-        heightLeft -= pageH - margin * 2;
+        let yOffset = 0;
+        let pageIndex = 0;
+        while (yOffset < fullCanvas.height) {
+          const sliceH = Math.min(pageSliceHeightPx, fullCanvas.height - yOffset);
+          const pageCanvas = document.createElement("canvas");
+          pageCanvas.width = fullCanvas.width;
+          pageCanvas.height = sliceH;
+          const ctx = pageCanvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+          ctx.drawImage(
+            fullCanvas,
+            0,
+            yOffset,
+            fullCanvas.width,
+            sliceH,
+            0,
+            0,
+            fullCanvas.width,
+            sliceH
+          );
 
-        while (heightLeft > 0) {
-          position = heightLeft - imgH + margin;
-          pdf.addPage();
-          pdf.addImage(imgData, "PNG", margin, position, usableW, imgH);
-          heightLeft -= pageH - margin * 2;
+          const imgData = pageCanvas.toDataURL("image/png");
+          const renderedH = sliceH / pxPerMm;
+          if (pageIndex > 0) pdf.addPage();
+          pdf.addImage(imgData, "PNG", margin, margin, usableW, renderedH);
+
+          yOffset += sliceH;
+          pageIndex += 1;
         }
 
         const safeName = (state.projectName.trim() || "report").replace(/[^\w\u0600-\u06FF-]+/g, "_");
         pdf.save(`hasr_${safeName}_${state.reportDate || "report"}.pdf`);
-        showToast("تم تحميل ملف PDF بنجاح");
+        showToast("تم تحميل ملف PDF مظبوط وكامل");
       } catch (err) {
         showToast("حدث خطأ أثناء إنشاء PDF — جرّب زر طباعة");
       } finally {
+        if (staging && staging.parentNode) staging.parentNode.removeChild(staging);
         modalDownloadPdfBtn.disabled = false;
         modalDownloadPdfBtn.textContent = oldText;
       }
     }
 
     /* ========= Event Wiring ========= */
+    function backupAllProjects() {
+      if (projects.length === 0 && state.items.length === 0) {
+        showToast("لا توجد مشاريع محفوظة لنسخها احتياطيًا");
+        return;
+      }
+      const payload = {
+        app: "hasr-kamiyat",
+        exportedAt: new Date().toISOString(),
+        projects,
+        draft: state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      triggerDownload(blob, `hasr_backup_${new Date().toISOString().slice(0, 10)}.json`);
+      showToast(`تم تحميل نسخة احتياطية (${projects.length} مشاريع)`);
+    }
+
+    function restoreProjectsFromFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(String(ev.target.result || "{}"));
+          if (!parsed || !Array.isArray(parsed.projects)) {
+            showToast("ملف النسخة الاحتياطية غير صالح");
+            return;
+          }
+          const existingIds = new Set(projects.map((p) => p.id));
+          let added = 0;
+          parsed.projects.forEach((p) => {
+            if (p && p.id && !existingIds.has(p.id)) {
+              projects.push(p);
+              added += 1;
+            }
+          });
+          saveJson(STORAGE_KEY_PROJECTS, projects);
+          renderProjects();
+          showToast(added > 0 ? `تم استرجاع ${added} مشاريع بنجاح` : "المشاريع موجودة بالفعل");
+        } catch (err) {
+          showToast("تعذّر قراءة ملف النسخة الاحتياطية");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    backupProjectsBtn.addEventListener("click", backupAllProjects);
+    restoreProjectsBtn.addEventListener("click", () => restoreFileInput.click());
+    restoreFileInput.addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      restoreProjectsFromFile(f);
+      e.target.value = "";
+    });
     saveProjectBtn.addEventListener("click", saveCurrentProject);
     newProjectBtn.addEventListener("click", startNewProject);
 
     projectsListEl.addEventListener("click", (e) => {
       const loadBtn = e.target.closest("[data-load-proj]");
-      if (loadBtn) {
-        loadProjectById(Number(loadBtn.dataset.loadProj));
-        return;
-      }
+      if (loadBtn) return loadProjectById(Number(loadBtn.dataset.loadProj));
       const delBtn = e.target.closest("[data-del-proj]");
-      if (delBtn) {
-        handleDeleteProject(Number(delBtn.dataset.delProj));
-      }
+      if (delBtn) handleDeleteProject(Number(delBtn.dataset.delProj));
     });
 
     modeVolumeBtn.addEventListener("click", () => {
@@ -2449,8 +3226,8 @@
       }
       saveDraft();
       syncControlsFromState();
-      renderSheetRows();
-      updateSheetCalculations();
+      renderSectorRows();
+      updateCalculations();
     });
 
     modeAreaBtn.addEventListener("click", () => {
@@ -2458,8 +3235,8 @@
       state.priceUnit = "m2";
       saveDraft();
       syncControlsFromState();
-      renderSheetRows();
-      updateSheetCalculations();
+      renderSectorRows();
+      updateCalculations();
     });
 
     projectNameEl.addEventListener("input", () => {
@@ -2468,6 +3245,14 @@
     });
     reportDateEl.addEventListener("change", () => {
       state.reportDate = reportDateEl.value;
+      saveDraft();
+    });
+    reportAuthorEl.addEventListener("input", () => {
+      state.reportAuthor = reportAuthorEl.value;
+      saveDraft();
+    });
+    sectorsTextEl.addEventListener("input", () => {
+      state.sectorsText = sectorsTextEl.value;
       saveDraft();
     });
     materialEl.addEventListener("change", () => {
@@ -2479,35 +3264,14 @@
       customMatInputWrap.classList.toggle("hidden", state.material !== "مخصص");
       syncControlsFromState();
       saveDraft();
-      updateSheetCalculations();
+      updateCalculations();
     });
-
     customMaterialEl.addEventListener("input", () => {
+      state.customMaterial = customMaterialEl.value;
       tonnagePanelTitle.textContent =
         state.material === "أسفلت"
           ? "حساب طن الأسفلت (تلقائي)"
           : `حساب الوزن بالطن (${getActiveMaterialName()})`;
-    });
-
-    densityInputEl.addEventListener("input", () => {
-      state.density = densityInputEl.value;
-      saveDraft();
-      updateSheetCalculations();
-    });
-
-    unitPriceInputEl.addEventListener("input", () => {
-      state.unitPrice = unitPriceInputEl.value;
-      saveDraft();
-      updateSheetCalculations();
-    });
-
-    priceUnitSelectEl.addEventListener("change", () => {
-      state.priceUnit = priceUnitSelectEl.value;
-      saveDraft();
-      updateSheetCalculations();
-    });
-    customMaterialEl.addEventListener("input", () => {
-      state.customMaterial = customMaterialEl.value;
       saveDraft();
     });
     noteEl.addEventListener("input", () => {
@@ -2516,18 +3280,64 @@
     });
     thicknessUnitEl.addEventListener("change", () => {
       state.thicknessUnit = thicknessUnitEl.value;
-      thUnitLabel.textContent = state.thicknessUnit === "cm" ? "سم" : "م";
+      const _tul = document.getElementById("thUnitLabel"); if (_tul) _tul.textContent = state.thicknessUnit === "cm" ? "سم" : "م";
       saveDraft();
-      updateSheetCalculations();
+      updateCalculations();
+    });
+    densityInputEl.addEventListener("input", () => {
+      state.density = densityInputEl.value;
+      saveDraft();
+      updateCalculations();
+    });
+    wastePctInputEl.addEventListener("input", () => {
+      state.wastePct = wastePctInputEl.value;
+      saveDraft();
+      updateCalculations();
+    });
+    vatPctInputEl.addEventListener("input", () => {
+      state.vatPct = vatPctInputEl.value;
+      saveDraft();
+      updateCalculations();
+    });
+    truckCapInputEl.addEventListener("input", () => {
+      state.truckCap = truckCapInputEl.value;
+      saveDraft();
+      updateCalculations();
+    });
+    truckUnitSelectEl.addEventListener("change", () => {
+      state.truckUnit = truckUnitSelectEl.value;
+      saveDraft();
+      updateCalculations();
+    });
+    unitPriceInputEl.addEventListener("input", () => {
+      state.unitPrice = unitPriceInputEl.value;
+      saveDraft();
+      updateCalculations();
+    });
+    priceUnitSelectEl.addEventListener("change", () => {
+      state.priceUnit = priceUnitSelectEl.value;
+      saveDraft();
+      updateCalculations();
     });
 
-    addRowBtn.addEventListener("click", () => addRow("width"));
+    addSectorBtn.addEventListener("click", () => addSectorRow(true));
     clearSheetBtn.addEventListener("click", () => {
-      state.rows = createInitialRows();
+      state.sectors = createInitialSectors();
       saveDraft();
-      renderSheetRows();
-      updateSheetCalculations();
-      showToast("تم تفريغ الشيت");
+      renderSectorRows();
+      updateCalculations();
+      showToast("تم تفريغ القطاعات");
+    });
+
+    sheetBody.addEventListener("change", (e) => {
+      const sel = e.target.closest(".sector-mat-select");
+      if (!sel) return;
+      const idx = Number(sel.dataset.idx);
+      if (state.sectors[idx]) {
+        state.sectors[idx].material = sel.value;
+        saveDraft();
+        updateCalculations();
+      }
     });
 
     sheetBody.addEventListener("input", (e) => {
@@ -2535,88 +3345,61 @@
       if (!input) return;
       const idx = Number(input.dataset.idx);
       const field = input.dataset.field;
-      if (state.rows[idx]) {
-        state.rows[idx][field] = input.value;
-        saveDraft();
-        updateSheetCalculations();
-      }
-    });
+      const sec = state.sectors[idx];
+      if (!sec) return;
 
-    sheetBody.addEventListener("paste", (e) => {
-      const input = e.target.closest(".cell-input");
-      if (!input) return;
-      const pasted = (e.clipboardData || window.clipboardData).getData("text");
-      if (!pasted || (!pasted.includes("\n") && !pasted.includes("\t"))) return;
+      sec[field] = input.value;
 
-      e.preventDefault();
-      const startIdx = Number(input.dataset.idx);
-      const startField = input.dataset.field;
-      const fieldOrder = state.mode === "m3" ? ["length", "width", "thickness"] : ["length", "width"];
-      const startCol = fieldOrder.indexOf(startField);
-      if (startCol === -1) return;
-
-      const lines = pasted
-        .replace(/\r/g, "")
-        .split("\n")
-        .filter((line) => line.trim() !== "");
-
-      lines.forEach((line, rOff) => {
-        const targetIdx = startIdx + rOff;
-        while (state.rows.length <= targetIdx) {
-          state.rows.push({ id: Date.now() + Math.random(), length: "", width: "", thickness: "" });
+      // Auto-calculate length when editing "from" or "to" (supports station format 0+000)
+      if (field === "from" || field === "to") {
+        const f = parseStationValue(sec.from);
+        const t = parseStationValue(sec.to);
+        if (Number.isFinite(f) && Number.isFinite(t)) {
+          sec.length = roundNum(Math.abs(t - f), 2).toString();
+          const lenInput = sheetBody.querySelector(`input[data-idx="${idx}"][data-field="length"]`);
+          if (lenInput) lenInput.value = sec.length;
         }
-        const cells = line.split("\t");
-        cells.forEach((val, cOff) => {
-          const colField = fieldOrder[startCol + cOff];
-          if (!colField) return;
-          const cleaned = val.trim().replace(/,/g, "");
-          if (cleaned === "" || !Number.isNaN(Number(cleaned))) {
-            state.rows[targetIdx][colField] = cleaned;
-          }
-        });
-      });
+      }
+
+
 
       saveDraft();
-      renderSheetRows();
-      updateSheetCalculations();
-      showToast(`تم لصق ${lines.length} صفوف من Excel`);
-    });
-
-    sheetBody.addEventListener("keydown", (e) => {
-      if (e.key !== "Enter") return;
-      const input = e.target.closest(".cell-input");
-      if (!input) return;
-      e.preventDefault();
-      const idx = Number(input.dataset.idx);
-      const field = input.dataset.field;
-      if (idx === state.rows.length - 1) addRow(null);
-      const next = sheetBody.querySelector(`input[data-idx="${idx + 1}"][data-field="${field}"]`);
-      if (next) next.focus();
+      updateCalculations();
     });
 
     sheetBody.addEventListener("click", (e) => {
-      const btn = e.target.closest(".btn-row-del");
-      if (!btn) return;
-      const idx = Number(btn.dataset.delIdx);
-      if (state.rows.length <= 1) {
-        state.rows[0] = { id: Date.now(), length: "", width: "", thickness: "" };
+      const delBtn = e.target.closest("[data-del-idx]");
+      if (!delBtn) return;
+      const idx = Number(delBtn.dataset.delIdx);
+      if (state.sectors.length <= 1) {
+        state.sectors[0] = {
+          id: Date.now(),
+          material: "",
+          from: "",
+          to: "",
+          length: "",
+          width: "",
+          avgWidth: "",
+          widthReadings: [],
+          thickness: ""
+        };
       } else {
-        state.rows.splice(idx, 1);
+        state.sectors.splice(idx, 1);
       }
       saveDraft();
-      renderSheetRows();
-      updateSheetCalculations();
+      renderSectorRows();
+      updateCalculations();
     });
 
-    addToBoqBtn.addEventListener("click", addSheetToBoq);
+    // Export & BOQ Events
+    addToBoqBtn.addEventListener("click", addSectorsToBoq);
     copyTsvBtn.addEventListener("click", copySheetAsTsv);
     exportSheetExcelBtn.addEventListener("click", exportCurrentSheetExcel);
     exportBoqExcelBtn.addEventListener("click", exportBoqExcel);
     topExcelBtn.addEventListener("click", () => {
-      if (computeSheetData().grandTotal > 0) exportCurrentSheetExcel();
+      if (computeSectorsData().grandTotal > 0) exportCurrentSheetExcel();
       else exportBoqExcel();
     });
-
     exportSheetPdfBtn.addEventListener("click", () => openPdfModal("auto"));
     exportBoqPdfBtn.addEventListener("click", () => openPdfModal("boq"));
     topPdfBtn.addEventListener("click", () => openPdfModal("auto"));
@@ -2628,7 +3411,7 @@
       deleteBoqItem(Number(btn.dataset.id));
     });
 
-    // Modals
+    // PDF & Install Modals
     closePdfModalBtn.addEventListener("click", () => pdfModal.classList.add("hidden"));
     pdfModal.addEventListener("click", (e) => {
       if (e.target === pdfModal) pdfModal.classList.add("hidden");
@@ -2642,19 +3425,497 @@
       }
     });
 
-    openInstallBtn.addEventListener("click", () => installModal.classList.remove("hidden"));
-    closeInstallModalBtn.addEventListener("click", () => installModal.classList.add("hidden"));
-    closeInstallModalBtn2.addEventListener("click", () => installModal.classList.add("hidden"));
-    installModal.addEventListener("click", (e) => {
-      if (e.target === installModal) installModal.classList.add("hidden");
-    });
+
 
     // Init
     syncControlsFromState();
-    renderSheetRows();
-    updateSheetCalculations();
+    renderSectorRows();
+    updateCalculations();
     renderBoqTable();
     renderProjects();
+
+    // =====================================================
+    // Pro Engineering Modules (v12)
+    // =====================================================
+    const calcMethodEl = document.getElementById("calcMethod");
+    const importExcelBtn = document.getElementById("importExcelBtn");
+    const importExcelFileInput = document.getElementById("importExcelFileInput");
+    const toggleLayersBtn = document.getElementById("toggleLayersBtn");
+    const layersBody = document.getElementById("layersBody");
+    const layersAreaInput = document.getElementById("layersAreaInput");
+    const layersEffectiveAreaReadout = document.getElementById("layersEffectiveAreaReadout");
+    const layersTableBody = document.getElementById("layersTableBody");
+    const addLayerRowBtn = document.getElementById("addLayerRowBtn");
+    const exportLayersExcelBtn = document.getElementById("exportLayersExcelBtn");
+    const exportLayersPdfBtn = document.getElementById("exportLayersPdfBtn");
+
+    const toggleIpcBtn = document.getElementById("toggleIpcBtn");
+    const ipcBody = document.getElementById("ipcBody");
+    const ipcContractQty = document.getElementById("ipcContractQty");
+    const ipcPrevQty = document.getElementById("ipcPrevQty");
+    const ipcCurrQty = document.getElementById("ipcCurrQty");
+    const ipcUnitPrice = document.getElementById("ipcUnitPrice");
+    const ipcVatPct = document.getElementById("ipcVatPct");
+    const syncIpcFromTakeoffBtn = document.getElementById("syncIpcFromTakeoffBtn");
+    const exportIpcExcelBtn = document.getElementById("exportIpcExcelBtn");
+    const exportIpcPdfBtn = document.getElementById("exportIpcPdfBtn");
+
+    if (!Array.isArray(state.layers) || state.layers.length === 0) {
+      state.layers = defaultRoadLayers();
+    }
+    if (!state.ipc || typeof state.ipc !== "object") {
+      state.ipc = { contractQty: "", prevQty: "", currQty: "", unitPrice: "", vatPct: "14" };
+    }
+
+    if (calcMethodEl) {
+      calcMethodEl.addEventListener("change", () => {
+        state.calcMethod = calcMethodEl.value;
+        saveDraft();
+        renderSectorRows();
+        updateCalculations();
+        showToast(state.calcMethod === "avg_end" ? "تم تفعيل حساب متوسط القطاعين (حفر وردم)" : "تم الرجوع للضرب المباشر (L×W×T)");
+      });
+    }
+
+    // Excel / CSV Import
+    if (importExcelBtn && importExcelFileInput) {
+      importExcelBtn.addEventListener("click", () => importExcelFileInput.click());
+      importExcelFileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (typeof XLSX === "undefined") {
+          ensureXlsx().then(() => {
+            if (typeof XLSX !== "undefined") {
+              importExcelFileInput.dispatchEvent(new Event("change"));
+            }
+          }).catch(() => {
+            showToast("تعذر تحميل مكتبة Excel — تأكد من الإنترنت");
+            importExcelFileInput.value = "";
+          });
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const data = new Uint8Array(ev.target.result);
+            const wb = XLSX.read(data, { type: "array" });
+            const sheet = wb.Sheets[wb.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" });
+            if (!rows || rows.length === 0) {
+              showToast("الملف فارغ");
+              return;
+            }
+            const norm = (v) => String(v ?? "").toLowerCase().trim();
+            let headerIdx = -1;
+            let colMap = { from: -1, to: -1, length: -1, width: -1, thickness: -1 };
+            for (let i = 0; i < Math.min(rows.length, 15); i++) {
+              const r = rows[i].map(norm);
+              const fIdx = r.findIndex((c) => c.includes("من") || c.includes("from") || c.includes("sta start") || c === "start");
+              const tIdx = r.findIndex((c) => c.includes("إلى") || c.includes("الى") || c.includes("to") || c.includes("sta end") || c === "end");
+              const lIdx = r.findIndex((c) => c.includes("طول") || c.includes("length") || c === "l");
+              const wIdx = r.findIndex((c) => c.includes("عرض") || c.includes("width") || c.includes("a1") || c === "w");
+              const kIdx = r.findIndex((c) => c.includes("سمك") || c.includes("سُمك") || c.includes("thick") || c.includes("a2") || c === "t");
+              if (fIdx >= 0 || tIdx >= 0 || (lIdx >= 0 && wIdx >= 0)) {
+                headerIdx = i;
+                colMap = { from: fIdx, to: tIdx, length: lIdx, width: wIdx, thickness: kIdx };
+                break;
+              }
+            }
+            const startRow = headerIdx >= 0 ? headerIdx + 1 : 0;
+            if (headerIdx === -1) {
+              colMap = { from: 0, to: 1, length: 2, width: 3, thickness: 4 };
+            }
+            const imported = [];
+            for (let i = startRow; i < rows.length; i++) {
+              const r = rows[i];
+              if (!r || r.every((c) => String(c ?? "").trim() === "")) continue;
+              const fromV = colMap.from >= 0 ? String(r[colMap.from] ?? "").trim() : "";
+              const toV = colMap.to >= 0 ? String(r[colMap.to] ?? "").trim() : "";
+              let lenV = colMap.length >= 0 ? String(r[colMap.length] ?? "").trim() : "";
+              const widthV = colMap.width >= 0 ? String(r[colMap.width] ?? "").trim() : "";
+              const thickV = colMap.thickness >= 0 ? String(r[colMap.thickness] ?? "").trim() : "";
+              if (/اجمالي|إجمالي|total/i.test(fromV + " " + toV)) continue;
+              if (!lenV && fromV && toV) {
+                const pf = parseStationValue(fromV);
+                const pt = parseStationValue(toV);
+                if (Number.isFinite(pf) && Number.isFinite(pt)) {
+                  lenV = roundNum(Math.abs(pt - pf), 2).toString();
+                }
+              }
+              if (fromV || toV || lenV || widthV) {
+                imported.push({
+                  id: Date.now() + i,
+                  material: "",
+                  from: fromV,
+                  to: toV,
+                  length: lenV,
+                  width: widthV,
+                  thickness: thickV
+                });
+              }
+            }
+            if (imported.length === 0) {
+              showToast("لم يتم العثور على صفوف قطاعات صالحة في الملف");
+              return;
+            }
+            state.sectors = imported;
+            saveDraft();
+            renderSectorRows();
+            updateCalculations();
+            showToast(`تم استيراد ${imported.length} قطاع بنجاح`);
+          } catch (err) {
+            showToast("تعذر قراءة ملف Excel / CSV");
+          } finally {
+            importExcelFileInput.value = "";
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      });
+    }
+
+    // Multi-Layer Road Takeoff
+    function getAutoSurfaceArea() {
+      const data = computeSectorsData();
+      return data.computed.reduce((acc, c) => {
+        if (state.calcMethod === "avg_end" && state.mode === "m3") return acc;
+        return acc + (c.length > 0 && c.width > 0 ? c.length * c.width : 0);
+      }, 0);
+    }
+
+    function computeLayersData() {
+      const customA = parseFloat(state.layersCustomArea);
+      const area = Number.isFinite(customA) && customA > 0 ? customA : getAutoSurfaceArea();
+      const wastePct = Math.max(0, parseFloat(state.wastePct) || 0);
+      const truckCap = Math.max(0, parseFloat(state.truckCap) || 0);
+      const truckUnit = state.truckUnit || "m3";
+
+      let sumThick = 0, sumM3 = 0, sumTons = 0, sumTrips = 0, sumCost = 0;
+      const rows = (state.layers || []).map((l) => {
+        const thickCm = Math.max(0, parseFloat(l.thicknessCm) || 0);
+        const density = Math.max(0, parseFloat(l.density) || 0);
+        const price = Math.max(0, parseFloat(l.price) || 0);
+        const netM3 = area * (thickCm / 100);
+        const grossM3 = netM3 * (1 + wastePct / 100);
+        const tons = grossM3 * density;
+        const trips = truckCap > 0 ? Math.ceil((truckUnit === "ton" ? tons : grossM3) / truckCap) : 0;
+        const cost = grossM3 * price;
+        sumThick += thickCm;
+        sumM3 += grossM3;
+        sumTons += tons;
+        sumTrips += trips;
+        sumCost += cost;
+        return { ...l, thickCm, density, price, netM3, grossM3, tons, trips, cost };
+      });
+      return { area, wastePct, rows, sumThick, sumM3, sumTons, sumTrips, sumCost };
+    }
+
+    function renderLayersTable() {
+      if (!layersTableBody) return;
+      const d = computeLayersData();
+      if (layersEffectiveAreaReadout) {
+        layersEffectiveAreaReadout.value = `${formatNum(d.area)} م²`;
+      }
+      layersTableBody.innerHTML = d.rows
+        .map((r, i) => `
+          <tr>
+            <td><input type="text" class="cell-input" data-layer-idx="${i}" data-layer-field="name" value="${escapeHtml(r.name)}" placeholder="اسم الطبقة" /></td>
+            <td><input type="number" inputmode="decimal" min="0" step="any" class="cell-input" data-layer-idx="${i}" data-layer-field="thicknessCm" value="${escapeHtml(r.thicknessCm)}" /></td>
+            <td><input type="number" inputmode="decimal" min="0" step="0.01" class="cell-input" data-layer-idx="${i}" data-layer-field="density" value="${escapeHtml(r.density)}" /></td>
+            <td><input type="number" inputmode="decimal" min="0" step="any" class="cell-input" data-layer-idx="${i}" data-layer-field="price" value="${escapeHtml(r.price)}" placeholder="0" /></td>
+            <td class="calc-cell">${formatNum(r.grossM3)}</td>
+            <td class="calc-cell" style="color:#92400e;">${formatNum(r.tons)}</td>
+            <td class="calc-cell" style="color:#1d4ed8;">${r.trips > 0 ? r.trips : "—"}</td>
+            <td class="calc-cell" style="color:#15803d;">${r.cost > 0 ? formatNum(r.cost) : "—"}</td>
+            <td><button type="button" class="btn-row-del" data-layer-del="${i}" title="حذف الطبقة">×</button></td>
+          </tr>
+        `)
+        .join("");
+      const st = document.getElementById("layersSumThickCell");
+      const sm = document.getElementById("layersSumM3Cell");
+      const sn = document.getElementById("layersSumTonCell");
+      const sp = document.getElementById("layersSumTripsCell");
+      const sc = document.getElementById("layersSumCostCell");
+      if (st) st.textContent = `${formatNum(d.sumThick, 1)} سم`;
+      if (sm) sm.textContent = `${formatNum(d.sumM3)} م³`;
+      if (sn) sn.textContent = `${formatNum(d.sumTons)} طن`;
+      if (sp) sp.textContent = d.sumTrips > 0 ? `${d.sumTrips} نقلة` : "—";
+      if (sc) sc.textContent = `${formatNum(d.sumCost)} ج.م`;
+    }
+
+    if (toggleLayersBtn && layersBody) {
+      toggleLayersBtn.addEventListener("click", () => {
+        layersBody.classList.toggle("hidden");
+        renderLayersTable();
+      });
+    }
+    if (layersAreaInput) {
+      layersAreaInput.value = state.layersCustomArea || "";
+      layersAreaInput.addEventListener("input", () => {
+        state.layersCustomArea = layersAreaInput.value;
+        saveDraft();
+        renderLayersTable();
+      });
+    }
+    if (layersTableBody) {
+      layersTableBody.addEventListener("input", (e) => {
+        const inp = e.target.closest("[data-layer-idx]");
+        if (!inp) return;
+        const i = Number(inp.dataset.layerIdx);
+        const f = inp.dataset.layerField;
+        if (state.layers[i]) {
+          state.layers[i][f] = inp.value;
+          saveDraft();
+          const d = computeLayersData();
+          const row = d.rows[i];
+          const tr = inp.closest("tr");
+          if (tr && row) {
+            const cells = tr.querySelectorAll("td");
+            if (cells[4]) cells[4].textContent = formatNum(row.grossM3);
+            if (cells[5]) cells[5].textContent = formatNum(row.tons);
+            if (cells[6]) cells[6].textContent = row.trips > 0 ? String(row.trips) : "—";
+            if (cells[7]) cells[7].textContent = row.cost > 0 ? formatNum(row.cost) : "—";
+          }
+          const st = document.getElementById("layersSumThickCell");
+          const sm = document.getElementById("layersSumM3Cell");
+          const sn = document.getElementById("layersSumTonCell");
+          const sp = document.getElementById("layersSumTripsCell");
+          const sc = document.getElementById("layersSumCostCell");
+          if (st) st.textContent = `${formatNum(d.sumThick, 1)} سم`;
+          if (sm) sm.textContent = `${formatNum(d.sumM3)} م³`;
+          if (sn) sn.textContent = `${formatNum(d.sumTons)} طن`;
+          if (sp) sp.textContent = d.sumTrips > 0 ? `${d.sumTrips} نقلة` : "—";
+          if (sc) sc.textContent = `${formatNum(d.sumCost)} ج.م`;
+        }
+      });
+      layersTableBody.addEventListener("click", (e) => {
+        const del = e.target.closest("[data-layer-del]");
+        if (!del) return;
+        const i = Number(del.dataset.layerDel);
+        if (state.layers.length <= 1) return;
+        state.layers.splice(i, 1);
+        saveDraft();
+        renderLayersTable();
+      });
+    }
+    if (addLayerRowBtn) {
+      addLayerRowBtn.addEventListener("click", () => {
+        state.layers.push({ id: Date.now(), name: "طبقة جديدة", thicknessCm: "10", density: "1.80", price: "" });
+        saveDraft();
+        renderLayersTable();
+      });
+    }
+
+    function buildLayersAoa() {
+      const d = computeLayersData();
+      const aoa = [];
+      aoa.push(["تقرير حصر الطبقات المتعددة (Road Layers)"]);
+      if ((state.projectName || "").trim()) aoa.push(["المشروع", state.projectName.trim()]);
+      if (state.reportDate) aoa.push(["التاريخ", state.reportDate]);
+      if ((state.reportAuthor || "").trim()) aoa.push([state.reportAuthor.trim()]);
+      if ((state.sectorsText || "").trim()) aoa.push(["القطاعات", state.sectorsText.trim()]);
+      aoa.push(["إجمالي المسطح (م²)", roundNum(d.area, 2), "نسبة الهالك (%)", d.wastePct]);
+      aoa.push([]);
+      aoa.push(["م", "الطبقة / البند", "السُمك (سم)", "الكثافة (طن/م³)", "السعر / م³", "المكعب بالهالك (م³)", "الوزن (طن)", "القلابات", "التكلفة (ج.م)"]);
+      d.rows.forEach((r, i) => {
+        aoa.push([i + 1, r.name, r.thickCm, r.density, r.price, roundNum(r.grossM3, 2), roundNum(r.tons, 2), r.trips || "", roundNum(r.cost, 2)]);
+      });
+      aoa.push(["الإجمالي", "", roundNum(d.sumThick, 1), "", "", roundNum(d.sumM3, 2), roundNum(d.sumTons, 2), d.sumTrips || "", roundNum(d.sumCost, 2)]);
+      return aoa;
+    }
+    if (exportLayersExcelBtn) {
+      exportLayersExcelBtn.addEventListener("click", () => {
+        exportWorkbook(buildLayersAoa(), "الطبقات", `road_layers_${state.reportDate || "report"}.xlsx`, [6, 24, 12, 14, 12, 16, 13, 10, 14]);
+      });
+    }
+
+    // Running IPC / Statement
+    function updateIpcCalculations() {
+      if (!ipcContractQty) return;
+      const contract = Math.max(0, parseFloat(state.ipc.contractQty) || 0);
+      const prev = Math.max(0, parseFloat(state.ipc.prevQty) || 0);
+      const curr = Math.max(0, parseFloat(state.ipc.currQty) || 0);
+      const price = Math.max(0, parseFloat(state.ipc.unitPrice) || 0);
+      const vat = Math.max(0, parseFloat(state.ipc.vatPct) || 0);
+      const cum = prev + curr;
+      const rem = contract - cum;
+      const pct = contract > 0 ? Math.min(100, (cum / contract) * 100) : 0;
+      const currNet = curr * price;
+      const currTotal = currNet * (1 + vat / 100);
+
+      document.getElementById("ipcCumQtyVal").textContent = formatNum(cum);
+      document.getElementById("ipcRemQtyVal").textContent = formatNum(rem);
+      document.getElementById("ipcCurrNetVal").textContent = `${formatNum(currNet)} ج.م`;
+      document.getElementById("ipcCurrTotalVal").textContent = `${formatNum(currTotal)} ج.م`;
+      document.getElementById("ipcProgressPctText").textContent = `${pct.toFixed(1)}%`;
+      document.getElementById("ipcProgressFill").style.width = `${pct}%`;
+    }
+    if (toggleIpcBtn && ipcBody) {
+      toggleIpcBtn.addEventListener("click", () => {
+        ipcBody.classList.toggle("hidden");
+        ipcContractQty.value = state.ipc.contractQty || "";
+        ipcPrevQty.value = state.ipc.prevQty || "";
+        ipcCurrQty.value = state.ipc.currQty || "";
+        ipcUnitPrice.value = state.ipc.unitPrice || "";
+        ipcVatPct.value = state.ipc.vatPct ?? "14";
+        updateIpcCalculations();
+      });
+    }
+    [[ipcContractQty, "contractQty"], [ipcPrevQty, "prevQty"], [ipcCurrQty, "currQty"], [ipcUnitPrice, "unitPrice"], [ipcVatPct, "vatPct"]].forEach(([el, key]) => {
+      if (!el) return;
+      el.addEventListener("input", () => {
+        state.ipc[key] = el.value;
+        saveDraft();
+        updateIpcCalculations();
+      });
+    });
+    if (syncIpcFromTakeoffBtn) {
+      syncIpcFromTakeoffBtn.addEventListener("click", () => {
+        const d = computeSectorsData();
+        state.ipc.contractQty = roundNum(d.grandTotal, 2).toString();
+        ipcContractQty.value = state.ipc.contractQty;
+        saveDraft();
+        updateIpcCalculations();
+        showToast("تم سحب الكمية الحالية كمية تعاقدية");
+      });
+    }
+    if (exportIpcExcelBtn) {
+      exportIpcExcelBtn.addEventListener("click", () => {
+        const contract = Math.max(0, parseFloat(state.ipc.contractQty) || 0);
+        const prev = Math.max(0, parseFloat(state.ipc.prevQty) || 0);
+        const curr = Math.max(0, parseFloat(state.ipc.currQty) || 0);
+        const price = Math.max(0, parseFloat(state.ipc.unitPrice) || 0);
+        const vat = Math.max(0, parseFloat(state.ipc.vatPct) || 0);
+        const cum = prev + curr;
+        const rem = contract - cum;
+        const pct = contract > 0 ? (cum / contract) * 100 : 0;
+        const net = curr * price;
+        const tax = net * (vat / 100);
+        const total = net + tax;
+        const aoa = [];
+        aoa.push(["مستخلص أعمال جاري (IPC)"]);
+        if ((state.projectName || "").trim()) aoa.push(["المشروع", state.projectName.trim()]);
+        if (state.reportDate) aoa.push(["التاريخ", state.reportDate]);
+        if ((state.reportAuthor || "").trim()) aoa.push([state.reportAuthor.trim()]);
+        if ((state.sectorsText || "").trim()) aoa.push(["القطاعات", state.sectorsText.trim()]);
+        aoa.push([]);
+        aoa.push(["البيان", "القيمة"]);
+        aoa.push(["الكمية التعاقدية / الإجمالية", roundNum(contract, 2)]);
+        aoa.push(["المنفذ سابقًا", roundNum(prev, 2)]);
+        aoa.push(["المنفذ حاليًا", roundNum(curr, 2)]);
+        aoa.push(["الإجمالي التراكمي المنفذ", roundNum(cum, 2)]);
+        aoa.push(["المتبقي من العقد", roundNum(rem, 2)]);
+        aoa.push(["نسبة الإنجاز (%)", roundNum(pct, 1)]);
+        aoa.push(["سعر الوحدة (ج.م)", roundNum(price, 2)]);
+        aoa.push(["قيمة المستخلص الحالي (صافي)", roundNum(net, 2)]);
+        aoa.push([`ضريبة ق.م (${vat}%)`, roundNum(tax, 2)]);
+        aoa.push(["الإجمالي النهائي شامل الضريبة (ج.م)", roundNum(total, 2)]);
+        exportWorkbook(aoa, "المستخلص", `ipc_statement_${state.reportDate || "report"}.xlsx`, [34, 20]);
+      });
+    }
+
+    function openCustomReportPdf(html) {
+      const rp = document.getElementById("reportPaper");
+      const modal = document.getElementById("pdfModal");
+      if (!rp || !modal) return;
+      rp.innerHTML = html;
+      modal.classList.remove("hidden");
+    }
+    if (exportLayersPdfBtn) {
+      exportLayersPdfBtn.addEventListener("click", () => {
+        const d = computeLayersData();
+        const headerMeta = [
+          (state.projectName || "").trim() ? `<div><strong>المشروع:</strong> ${escapeHtml(state.projectName.trim())}</div>` : "",
+          state.reportDate ? `<div><strong>التاريخ:</strong> ${escapeHtml(state.reportDate)}</div>` : "",
+          (state.reportAuthor || "").trim() ? `<div>${escapeHtml(state.reportAuthor.trim())}</div>` : "",
+          (state.sectorsText || "").trim() ? `<div><strong>القطاعات:</strong> ${escapeHtml(state.sectorsText.trim())}</div>` : ""
+        ].filter(Boolean).join("");
+        const rowsHtml = d.rows.map((r, i) => `
+          <tr>
+            <td>${i + 1}</td><td>${escapeHtml(r.name)}</td><td>${formatNum(r.thickCm, 1)}</td>
+            <td>${formatNum(r.density, 2)}</td><td>${formatNum(r.grossM3)}</td>
+            <td>${formatNum(r.tons)}</td><td>${r.trips > 0 ? r.trips : "—"}</td>
+            <td>${r.cost > 0 ? formatNum(r.cost) : "—"}</td>
+          </tr>`).join("");
+        openCustomReportPdf(`
+          <div style="direction:rtl;font-family:Cairo,Segoe UI,Arial,sans-serif;">
+            <h2 style="text-align:center;color:#0f4c81;margin:0 0 8px;">تقرير حصر الطبقات المتعددة (Road Layers)</h2>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:13px;">
+              ${headerMeta}
+              <div><strong>إجمالي المسطح:</strong> ${formatNum(d.area)} م²</div>
+              <div><strong>الهالك:</strong> ${d.wastePct}%</div>
+            </div>
+            <table class="report-table" style="width:100%;border-collapse:collapse;font-size:12.5px;">
+              <thead>
+                <tr><th>م</th><th>الطبقة</th><th>السُمك (سم)</th><th>الكثافة</th><th>المكعب (م³)</th><th>الوزن (طن)</th><th>القلابات</th><th>التكلفة (ج.م)</th></tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+              <tfoot>
+                <tr style="font-weight:800;background:#eef2f7;">
+                  <td colspan="2">الإجمالي</td><td>${formatNum(d.sumThick, 1)}</td><td>—</td>
+                  <td>${formatNum(d.sumM3)} م³</td><td>${formatNum(d.sumTons)} طن</td>
+                  <td>${d.sumTrips > 0 ? d.sumTrips : "—"}</td><td>${formatNum(d.sumCost)} ج.م</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        `);
+      });
+    }
+    if (exportIpcPdfBtn) {
+      exportIpcPdfBtn.addEventListener("click", () => {
+        const contract = Math.max(0, parseFloat(state.ipc.contractQty) || 0);
+        const prev = Math.max(0, parseFloat(state.ipc.prevQty) || 0);
+        const curr = Math.max(0, parseFloat(state.ipc.currQty) || 0);
+        const price = Math.max(0, parseFloat(state.ipc.unitPrice) || 0);
+        const vat = Math.max(0, parseFloat(state.ipc.vatPct) || 0);
+        const cum = prev + curr;
+        const rem = contract - cum;
+        const pct = contract > 0 ? (cum / contract) * 100 : 0;
+        const net = curr * price;
+        const tax = net * (vat / 100);
+        const total = net + tax;
+        const headerMeta = [
+          (state.projectName || "").trim() ? `<div><strong>المشروع:</strong> ${escapeHtml(state.projectName.trim())}</div>` : "",
+          state.reportDate ? `<div><strong>التاريخ:</strong> ${escapeHtml(state.reportDate)}</div>` : "",
+          (state.reportAuthor || "").trim() ? `<div>${escapeHtml(state.reportAuthor.trim())}</div>` : "",
+          (state.sectorsText || "").trim() ? `<div><strong>القطاعات:</strong> ${escapeHtml(state.sectorsText.trim())}</div>` : ""
+        ].filter(Boolean).join("");
+        openCustomReportPdf(`
+          <div style="direction:rtl;font-family:Cairo,Segoe UI,Arial,sans-serif;">
+            <h2 style="text-align:center;color:#0f4c81;margin:0 0 8px;">مستخلص أعمال جاري (IPC)</h2>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13px;">
+              ${headerMeta}
+            </div>
+            <table class="report-table" style="width:100%;border-collapse:collapse;font-size:13.5px;">
+              <thead><tr><th>البيان</th><th>القيمة</th></tr></thead>
+              <tbody>
+                <tr><td>الكمية التعاقدية / الإجمالية</td><td>${formatNum(contract)}</td></tr>
+                <tr><td>المنفذ سابقًا</td><td>${formatNum(prev)}</td></tr>
+                <tr><td>المنفذ حاليًا</td><td>${formatNum(curr)}</td></tr>
+                <tr><td><strong>الإجمالي التراكمي المنفذ</strong></td><td><strong>${formatNum(cum)}</strong></td></tr>
+                <tr><td>المتبقي من العقد</td><td>${formatNum(rem)}</td></tr>
+                <tr><td>نسبة الإنجاز</td><td>${pct.toFixed(1)}%</td></tr>
+                <tr><td>سعر الوحدة</td><td>${formatNum(price)} ج.م</td></tr>
+                <tr><td>قيمة المستخلص الحالي (صافي)</td><td>${formatNum(net)} ج.م</td></tr>
+                <tr><td>ضريبة ق.م (${vat}%)</td><td>${formatNum(tax)} ج.م</td></tr>
+                <tr style="font-weight:800;background:#ecfdf5;color:#047857;"><td>الإجمالي النهائي شامل الضريبة</td><td>${formatNum(total)} ج.م</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `);
+      });
+    }
+
+    const _origUpdateCalc = updateCalculations;
+    updateCalculations = function () {
+      _origUpdateCalc();
+      if (layersBody && !layersBody.classList.contains("hidden")) {
+        renderLayersTable();
+      }
+      if (ipcBody && !ipcBody.classList.contains("hidden")) {
+        updateIpcCalculations();
+      }
+    };
   </script>
 </body>
 </html>
